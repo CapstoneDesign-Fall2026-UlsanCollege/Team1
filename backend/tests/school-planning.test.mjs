@@ -139,6 +139,18 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
       await mutate('/admin/school/years/'+yearId,'PUT',{name:'2026–27 revised',start_date:'2026-03-01',end_date:'2026-10-01'},409);
       assert.equal((await sql('SELECT major FROM course_offerings WHERE id=1'))[0].major,'Legacy A');
     });
+    await t.test('term editing and deletion preserve linked teaching history',async()=>{
+      const id=(await mutate('/admin/school/terms','POST',{year_id:yearId,name:'Unused test term',start_date:'2026-03-01',end_date:'2026-03-31'},201)).id;
+      await mutate('/admin/school/terms/'+id,'PUT',{name:'Revised test term',start_date:'2026-04-01',end_date:'2026-04-30'});
+      assert.equal((await sql('SELECT name FROM semesters WHERE id=?',[id]))[0].name,'Revised test term');
+      await mutate('/admin/school/terms/'+id,'PUT',{name:'Invalid dates',start_date:'2025-01-01',end_date:'2025-02-01'},400);
+      await mutate('/admin/school/terms/'+id,'DELETE',{});
+      assert.equal((await sql('SELECT id FROM semesters WHERE id=?',[id])).length,0);
+      await mutate('/admin/school/terms/1','DELETE',{},409);
+      const term=(await data('/admin/school')).terms.find(t=>t.id===1);
+      await mutate('/admin/school/terms/1','PUT',{name:term.name,start_date:'2026-09-02',end_date:term.end_date},409);
+      assert.equal((await sql('SELECT id FROM course_offerings WHERE semester_id=1')).length,2);
+    });
     await t.test('student academic scope follows explicit class membership, not legacy major or forged IDs',async()=>{
       await mutate('/admin/school/students/2/membership','PUT',{year_id:yearId,class_id:classA,starts_on:'2026-09-01'});
       await mutate('/admin/school/students/3/membership','PUT',{year_id:yearId,class_id:classB,starts_on:'2026-09-01'});
@@ -199,6 +211,10 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
     });
     await t.test('teacher creation persists a catalog subject before any timetable assignment',async()=>{
       const teacher=(await mutate('/admin/school/teachers','POST',{name:'Fictional Subject Teacher',staff_code:'SUBJECT-01',course_id:3},201)).id;
+      await mutate('/admin/school/teachers/'+teacher,'PUT',{name:'Revised Teacher',staff_code:'SUBJECT-EDIT',course_id:3});
+      assert.equal((await sql('SELECT name FROM school_teachers WHERE id=?',[teacher]))[0].name,'Revised Teacher');
+      await mutate('/admin/school/teachers/'+teacher,'PUT',{name:'Invalid edit',staff_code:'SUBJECT-EDIT',course_id:999999},400);
+      assert.equal((await sql('SELECT name FROM school_teachers WHERE id=?',[teacher]))[0].name,'Revised Teacher');
       const directory=await data('/admin/school/teacher-directory?year_id='+yearId);
       const saved=directory.teachers.find(t=>t.id===teacher);
       assert.equal(saved.subject_course_id,3);
@@ -407,6 +423,18 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
       const create2=await request('/admin/teacher-accounts','POST',{...staff,teacher_id:secondTeacher,login_id:'teacher_two'});assert.equal(create2.status,201);
       async function signTeacher(login,role){const r=await request('/auth/login','POST',{login_id:login,password:staff.password},null);assert.equal(r.status,200);cookies[role]=r.headers.get('set-cookie').split(';')[0];}
       await signTeacher('teacher_one','teacher');await signTeacher('teacher_two','otherTeacher');
+      await t.test('teacher login changes reject collisions and end old sessions without changing password',async()=>{
+       const path='/admin/teacher-accounts/'+userId+'/login';
+       const hash=(await sql('SELECT password_hash FROM users WHERE id=?',[userId]))[0].password_hash;
+       assert.equal((await request(path,'PUT',{login_id:'teacher_two'})).status,409);
+       assert.equal((await request(path,'PUT',{login_id:'forbidden'},'alice')).status,403);
+       assert.equal((await request(path,'PUT',{login_id:'teacher_one_updated'})).status,200);
+       assert.equal((await request('/teacher/dashboard','GET',undefined,'teacher')).status,401);
+       assert.equal((await sql('SELECT password_hash FROM users WHERE id=?',[userId]))[0].password_hash,hash);
+       await signTeacher('teacher_one_updated','teacher');
+       assert.equal((await request(path,'PUT',{login_id:'teacher_one'})).status,200);
+       await signTeacher('teacher_one','teacher');
+      });
       await t.test('profile QR references are stable, private and limited to active assigned staff',async()=>{
        const originalToday=today;try{
        const own=await data('/student/id-card','alice'),other=await data('/student/id-card','bob');

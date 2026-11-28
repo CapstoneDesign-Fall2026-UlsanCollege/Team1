@@ -7,7 +7,7 @@ import TeacherWorkspace from './components/TeacherWorkspace.vue'
 import ParentWorkspace from './components/ParentWorkspace.vue'
 import ParentAccounts from './components/ParentAccounts.vue'
 import SchoolNotices from './components/SchoolNotices.vue'
-import TeacherAccounts from './components/TeacherAccounts.vue'
+
 import ActivityLog from './components/ActivityLog.vue'
 import SchoolTransfer from './components/SchoolTransfer.vue'
 import CreateStudent from './components/CreateStudent.vue'
@@ -35,7 +35,7 @@ import SchoolRoomBoard from './components/SchoolRoomBoard.vue'
 import SchoolDashboard from './components/SchoolDashboard.vue'
 type User = { id: number; login_id: string; role: 'admin' | 'student' | 'canteen_head' | 'teacher' | 'parent' }
 const adminSection = ref('dashboard')
-const initialStudentClass=ref(0),initialRoomClass=ref(0),initialTeacher=ref(0)
+const initialStudentClass=ref(0),initialRoomClass=ref(0)
 function enrollClass(id:number){initialStudentClass.value=id;goSection('students','create')}
 function openClassRooms(id:number){initialRoomClass.value=id;goSection('rooms')}
 const resetPage = ref(false)
@@ -174,10 +174,10 @@ onMounted(async () => {
         <ActivityLog v-if="adminSection === 'activity'" />
         <SchoolRoomBoard :initial-class="initialRoomClass" v-if="adminSection === 'rooms'" @saving="savingSchool = $event" />
         <SchoolManager @next="goSection('dashboard')" @setup="goSection('setup')" @ready="goSection('school')" @panel="schoolPanel=$event" :active="adminSection === 'school'||adminSection==='setup'" :setup-only="adminSection==='setup'" :selected-tab="adminSection==='setup'?'structure':schoolPanel" @create="enrollClass" @rooms="openClassRooms" v-if="visitedSchool" v-show="adminSection === 'school'||adminSection==='setup'" @changed="schoolMode = $event; dashboardRevision++" @saving="savingSchool = $event" />
-        <div v-show="adminSection === 'students'" class="student-tabs" role="group" aria-label="Account actions"><button type="button" :class="{ secondary: studentPanel !== 'directory' }" :aria-pressed="studentPanel === 'directory'" @click="studentPanel = 'directory'"><StudentIcon name="profile" />Student list</button><button type="button" :class="{secondary:studentPanel!=='canteen'}" :aria-pressed="studentPanel==='canteen'" @click="studentPanel='canteen'">Canteen staff</button><button type="button" :class="{secondary:studentPanel!=='parents'}" :aria-pressed="studentPanel==='parents'" @click="studentPanel='parents'">Parents</button><button type="button" :class="{secondary:studentPanel!=='teachers'}" :aria-pressed="studentPanel==='teachers'" @click="studentPanel='teachers'">Teacher list</button><button type="button" :class="{secondary:studentPanel!=='teacher-access'}" :aria-pressed="studentPanel==='teacher-access'" @click="studentPanel='teacher-access'">Teacher access</button></div>
+        <div v-show="adminSection === 'students'" class="student-tabs" role="group" aria-label="Account actions"><button type="button" :class="{ secondary: studentPanel !== 'directory' }" :aria-pressed="studentPanel === 'directory'" @click="studentPanel = 'directory'"><StudentIcon name="profile" />Student list</button><button type="button" :class="{secondary:studentPanel!=='canteen'}" :aria-pressed="studentPanel==='canteen'" @click="studentPanel='canteen'">Canteen staff</button><button type="button" :class="{secondary:studentPanel!=='parents'}" :aria-pressed="studentPanel==='parents'" @click="studentPanel='parents'">Parents</button><button type="button" :class="{secondary:studentPanel!=='teachers'}" :aria-pressed="studentPanel==='teachers'" @click="studentPanel='teachers'">Teacher list</button></div>
         <div v-if="adminSection==='students'&&studentPanel==='parents'" class="admin-section"><ParentAccounts @saving="savingSchool=$event" /></div>
-        <TeacherAccounts :initial-teacher="initialTeacher" v-if="adminSection==='students'&&studentPanel==='teacher-access'" />
-        <div v-if="adminSection==='students' && studentPanel==='teachers'" class="admin-section"><TeacherDirectory @saving="savingSchool=$event" @login="initialTeacher=$event;studentPanel='teacher-access'" /></div>
+
+        <div v-if="adminSection==='students' && studentPanel==='teachers'" class="admin-section"><TeacherDirectory @saving="savingSchool=$event"  /></div>
         <div v-show="adminSection==='students' && studentPanel==='canteen'" class="admin-section"><CanteenAccounts @saving="savingStaff=$event" /></div>
         <dialog ref="studentCreateDialog" class="account-create-dialog student-create-dialog" aria-labelledby="student-dialog-title" @cancel.prevent="closeStudentCreate"><div class="heading"><h2 id="student-dialog-title">Create student</h2><button type="button" class="secondary" :disabled="creatingStudent" @click="closeStudentCreate">Close</button></div><CreateStudent v-if="studentCreateOpen" :initial-class="initialStudentClass" :revision="semesterRevision" @expired="closeStudentCreate();sessionExpired()" @saving="creatingStudent = $event" @created="studentCreated" @cancel="closeStudentCreate" /></dialog><p v-if="adminSection==='students'&&studentPanel==='directory'&&studentCreatedMessage" role="status" class="success">{{studentCreatedMessage}}</p>
         <div v-show="adminSection === 'students' && studentPanel === 'directory'" id="student-directory" class="admin-section" tabindex="-1"><StudentManager @create="goSection('students','create')" :selected-login="linkedStudent" :revision="studentRevision + dashboardRevision" @saving="editingStudent = $event" /></div>

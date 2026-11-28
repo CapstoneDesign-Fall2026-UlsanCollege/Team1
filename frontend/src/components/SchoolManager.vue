@@ -59,7 +59,7 @@ const yearForm = reactive({ id: 0, name: '', start_date: '', end_date: '' })
 
 const classForm = reactive({ id: 0, grade_label: '', name: '', is_active: true })
 
-const termForm = reactive({ mode: 'new', name: '', start_date: '', end_date: '', semester_id: 0 })
+const termForm = reactive({ id:0, mode: 'new', name: '', start_date: '', end_date: '', semester_id: 0 })
 
 const subjectForm = reactive({ mode: 'new', offering_id: 0, course_id: 0, semester_id: 0, teacher: '' })
 
@@ -194,10 +194,14 @@ async function assign(student: Student, end = false) {
 
 async function saveTerm() {
 
-  await save('terms', 'POST', { year_id: yearId.value, ...(termForm.mode === 'map' ? { semester_id: termForm.semester_id } : { name: termForm.name, start_date: termForm.start_date, end_date: termForm.end_date }) })
+  const result=await save('terms'+(termForm.id?'/'+termForm.id:''), termForm.id?'PUT':'POST', { year_id: yearId.value, ...(termForm.mode === 'map' ? { semester_id: termForm.semester_id } : { name: termForm.name, start_date: termForm.start_date, end_date: termForm.end_date }) });if(result)resetTerm()
 
 }
 
+function editTerm(term:any){Object.assign(termForm,{...term,mode:'new'})}
+watch(yearId,()=>resetTerm())
+function resetTerm(){Object.assign(termForm,{id:0,mode:'new',name:'',start_date:'',end_date:'',semester_id:0})}
+async function deleteTerm(term:any){if(!window.confirm('Delete unused term '+term.name+'? Linked terms cannot be deleted.'))return;if(await save('terms/'+term.id,'DELETE',{})){if(termForm.id===term.id)resetTerm()}}
 async function saveSubject() {
 
   await save('subjects', 'POST', { class_id: classId.value, ...(subjectForm.mode === 'map' ? { offering_id: subjectForm.offering_id } : { course_id: subjectForm.course_id, semester_id: subjectForm.semester_id, teacher: subjectForm.teacher }) })
@@ -278,11 +282,11 @@ onMounted(load)
 
             <form v-if="!guidedSetup||setupStage===4" class="card" @submit.prevent="saveClass"><fieldset :disabled="busy"><h3>{{ classForm.id ? 'Edit homeroom class' : 'Create homeroom class' }} · {{ selectedYear.name }}</h3><div class="fields"><label>Grade label<input v-model="classForm.grade_label" required maxlength="30" placeholder="2"></label><label>Class label (optional)<input v-model="classForm.name" maxlength="50" placeholder="For example, A"><small>Leave blank if this grade has no sections.</small></label></div><label class="check"><input v-model="classForm.is_active" type="checkbox">Active</label><button>{{guidedSetup?'Save class and finish':'Save class'}}</button><button v-if="selectedClass" type="button" class="secondary" @click="Object.assign(classForm, { ...selectedClass, is_active: Boolean(selectedClass.is_active) })">Edit selected class</button><button v-if="classForm.id" type="button" class="secondary" @click="Object.assign(classForm, { id: 0, grade_label: '', name: '', is_active: true })">Cancel edit</button></fieldset></form>
 
-            <form v-if="!guidedSetup||setupStage===3" class="card" @submit.prevent="saveTerm"><fieldset :disabled="busy"><h3>Terms in {{ selectedYear.name }}</h3><ul><li v-for="term in terms" :key="term.id">{{ term.name }} · {{ term.start_date }} – {{ term.end_date }}</li></ul><p v-if="!terms.length" class="muted">No terms linked yet.</p><label>Action<select v-model="termForm.mode"><option value="new">Create a school term</option><option value="map">Map an existing term after review</option></select></label>
+            <form v-if="!guidedSetup||setupStage===3" class="card" @submit.prevent="saveTerm"><fieldset :disabled="busy"><h3>Terms in {{ selectedYear.name }}</h3><div class="term-list"><div v-for="term in terms" :key="term.id" class="term-row"><div><strong>{{term.name}}</strong><small>{{term.start_date}} to {{term.end_date}}</small></div><div class="term-actions"><button type="button" class="secondary" @click="editTerm(term)">Edit</button><button type="button" class="secondary" @click="deleteTerm(term)">Delete</button></div></div></div><p v-if="!terms.length" class="muted">No terms linked yet.</p><label v-if="!termForm.id">Action<select v-model="termForm.mode"><option value="new">Create a school term</option><option value="map">Map an existing term after review</option></select></label>
 
               <label v-if="termForm.mode === 'map'">Existing unmapped term<select v-model="termForm.semester_id" required><option :value="0" disabled>Choose a term</option><option v-for="term in legacyTerms" :key="term.id" :value="term.id">{{ term.name }} · {{ term.start_date }} – {{ term.end_date }}</option></select></label>
 
-              <div v-else class="fields"><label>Term name<input v-model="termForm.name" required maxlength="100"></label><label>Starts<EnglishDateInput v-model="termForm.start_date" type="date" :min="selectedYear.start_date" :max="selectedYear.end_date" required /></label><label>Ends<EnglishDateInput v-model="termForm.end_date" type="date" :min="selectedYear.start_date" :max="selectedYear.end_date" required /></label></div><button>{{guidedSetup?'Save term and continue':'Save term link'}}</button></fieldset></form>
+              <div v-else class="fields"><label>Term name<input v-model="termForm.name" required maxlength="100"></label><label>Starts<EnglishDateInput v-model="termForm.start_date" type="date" :min="selectedYear.start_date" :max="selectedYear.end_date" required /></label><label>Ends<EnglishDateInput v-model="termForm.end_date" type="date" :min="selectedYear.start_date" :max="selectedYear.end_date" required /></label></div><button>{{termForm.id?'Save term changes':guidedSetup?'Save term and continue':'Create term'}}</button><button v-if="termForm.id" type="button" class="secondary" @click="resetTerm">Cancel edit</button></fieldset></form>
 
           </template>
 
@@ -386,4 +390,6 @@ onMounted(load)
 
 
 .school-manager .tabs{gap:6px;margin:12px 0}.school-manager .tabs button{padding:10px 13px;font-size:13px;margin:0;min-height:42px}.school-manager .heading h2{font-size:22px}.school-manager .filters{gap:10px}.school-manager .filters label{font-size:13px;margin:8px 0}.school-manager .school-title{font-size:13px;margin:12px 0}@media(max-width:600px){.school-manager .tabs{flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 8px}.school-manager .tabs button{flex:0 0 auto;white-space:nowrap}.school-manager .heading{flex-direction:row;align-items:center}.school-manager .heading button{padding:8px 10px;font-size:12px}.school-manager .heading .eyebrow{display:none}.school-manager .filters{grid-template-columns:1fr 1fr}.school-manager .filters select{font-size:13px;padding:9px}.school-manager .school-title{font-size:12px}}
+
+.term-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ui-rule)}.term-row small{display:block;font-size:12px;color:var(--ui-muted);margin-top:4px}.term-actions{display:flex;gap:8px;flex-shrink:0}.term-actions button{margin:0;min-height:44px}.term-actions button:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}@media(max-width:500px){.term-row{align-items:flex-start;flex-direction:column}}
 </style>

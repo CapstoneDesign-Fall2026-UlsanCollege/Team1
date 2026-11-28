@@ -121,6 +121,15 @@ export function teacherWorkspaceRouter(pool:Pool,invalidate:(id:number)=>void,to
   });res.status(201).json({id,message:'Teacher login created. Share credentials privately.'})}
   catch(e){if((e as {code?:string}).code==='ER_DUP_ENTRY')throw new ScheduleError(409,'This teacher already has a login, or that login ID is in use.');throw e}
  });
+ router.put('/admin/teacher-accounts/:id/login',async(req,res)=>{
+  const id=schoolId(Number(req.params.id)),login=schoolText(req.body?.login_id,50,'a login ID');
+  if(!/^[A-Za-z0-9_-]+$/.test(login))throw new ScheduleError(400,'Use letters, numbers, underscores or hyphens for the login ID.');
+  try{await transaction(pool,async c=>{
+   if(!(await rows(c,"SELECT u.id FROM users u JOIN school_teacher_accounts a ON a.user_id=u.id WHERE u.id=? AND u.role='teacher' FOR UPDATE",[id])).length)throw new ScheduleError(404,'Teacher account not found.');
+   await c.execute('UPDATE users SET login_id=? WHERE id=?',[login,id]);
+  });}catch(e){if((e as {code?:string}).code==='ER_DUP_ENTRY')throw new ScheduleError(409,'That login ID is already in use.');throw e}
+  invalidate(id);res.json({message:'Login ID changed. The teacher must sign in again; their password is unchanged.'});
+ });
  router.put('/admin/teacher-accounts/:id/status',async(req,res)=>{
   const id=schoolId(Number(req.params.id)),enabled=req.body?.is_active;
   if(typeof enabled!=='boolean')throw new ScheduleError(400,'Choose an account status.');

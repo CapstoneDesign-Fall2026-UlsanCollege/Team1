@@ -190,6 +190,23 @@ export function schoolPlanningRouter(pool: Pool, today: () => string = schoolDat
       await c.execute('INSERT INTO school_terms(semester_id,year_id) VALUES(?,?)',[semesterId,yearId]);return semesterId;
     });res.status(201).json({id,message:'Term linked to academic year.'});
   });
+  router.put('/admin/school/terms/:id',async(req,res)=>{
+    const id=schoolId(Number(req.params.id)),name=schoolText(req.body.name,100,'a term name'),{start,end}=schoolDates(req.body.start_date,req.body.end_date);
+    await mutate(pool,req.body.revision,async c=>{
+      const [term]=await rows(c,"SELECT s.id,st.year_id,DATE_FORMAT(s.start_date,'%Y-%m-%d') start_date,DATE_FORMAT(s.end_date,'%Y-%m-%d') end_date FROM semesters s JOIN school_terms st ON st.semester_id=s.id WHERE s.id=? FOR UPDATE",[id]);
+      if(!term)throw new ScheduleError(404,'School term not found.');
+      const y=await year(c,term.year_id);if(start<y.start_date||end>y.end_date)throw new ScheduleError(400,'Term dates must fit inside the academic year.');
+      if((start!==term.start_date||end!==term.end_date)&&((await rows(c,'SELECT id FROM course_offerings WHERE semester_id=? LIMIT 1',[id])).length||(await rows(c,'SELECT student_user_id FROM student_semesters WHERE semester_id=? LIMIT 1',[id])).length))throw new ScheduleError(409,'This term has linked subjects or students. You can rename it, but its dates must stay unchanged to preserve saved schedules.');
+      await c.execute('UPDATE semesters SET name=?,start_date=?,end_date=? WHERE id=?',[name,start,end,id]);
+    });res.json({message:'School term updated.'});
+  });
+  router.delete('/admin/school/terms/:id',async(req,res)=>{
+    const id=schoolId(Number(req.params.id));await mutate(pool,req.body.revision,async c=>{
+      if(!(await rows(c,'SELECT semester_id FROM school_terms WHERE semester_id=? FOR UPDATE',[id])).length)throw new ScheduleError(404,'School term not found.');
+      if((await rows(c,'SELECT id FROM course_offerings WHERE semester_id=? LIMIT 1',[id])).length||(await rows(c,'SELECT student_user_id FROM student_semesters WHERE semester_id=? LIMIT 1',[id])).length)throw new ScheduleError(409,'This term has linked subjects or students and cannot be deleted. Keep it for school history.');
+      await c.execute('DELETE FROM school_terms WHERE semester_id=?',[id]);await c.execute('DELETE FROM semesters WHERE id=?',[id]);
+    });res.json({message:'Unused school term deleted.'});
+  });
   router.get('/admin/school/directory',async(req,res)=>{
     const yearId=schoolId(Number(req.query.year_id)),grade=schoolText(req.query.grade,30,'a grade'),date=req.query.date,search=req.query.search??'';
     if(!isMenuDate(date)||typeof search!=='string'||search.length>150)throw new ScheduleError(400,'Choose a valid date and search up to 150 characters.');
@@ -259,6 +276,15 @@ export function schoolPlanningRouter(pool: Pool, today: () => string = schoolDat
     const name=schoolText(req.body.name,150,'a teacher name'),code=schoolText(req.body.staff_code,40,'a unique staff code');
     const id=await mutate(pool,req.body.revision,async c=>{await requireSchool(c);const courseId=req.body.course_id==null?null:schoolId(req.body.course_id);if(courseId&&!(await rows(c,'SELECT id FROM courses WHERE id=?',[courseId])).length)throw new ScheduleError(400,'Choose an existing teaching subject.');const [r]=await c.execute<ResultSetHeader>('INSERT INTO school_teachers(staff_code,name) VALUES(?,?)',[code,name]);if(courseId)await c.execute('INSERT INTO school_teacher_subjects(teacher_id,course_id) VALUES(?,?)',[r.insertId,courseId]);return r.insertId;});
     res.status(201).json({id,message:'Teacher added to the directory.'});
+  });
+  router.put('/admin/school/teachers/:id',async(req,res)=>{
+    const id=schoolId(Number(req.params.id)),name=schoolText(req.body.name,150,'a teacher name'),code=schoolText(req.body.staff_code,40,'a unique staff code'),courseId=req.body.course_id?schoolId(req.body.course_id):null;
+    await mutate(pool,req.body.revision,async c=>{
+      if(!(await rows(c,'SELECT id FROM school_teachers WHERE id=? FOR UPDATE',[id])).length)throw new ScheduleError(404,'Teacher not found.');
+      if(courseId&&!(await rows(c,'SELECT id FROM courses WHERE id=?',[courseId])).length)throw new ScheduleError(400,'Choose an existing teaching subject.');
+      await c.execute('UPDATE school_teachers SET name=?,staff_code=? WHERE id=?',[name,code,id]);
+      await c.execute('DELETE FROM school_teacher_subjects WHERE teacher_id=?',[id]);if(courseId)await c.execute('INSERT INTO school_teacher_subjects(teacher_id,course_id) VALUES(?,?)',[id,courseId]);
+    });res.json({message:'Teacher details updated. Saved class assignments remain unchanged.'});
   });
   router.post('/admin/school/grade-subjects',async(req,res)=>{
     const yearId=schoolId(req.body.year_id),grade=schoolText(req.body.grade_label,30,'a grade');
