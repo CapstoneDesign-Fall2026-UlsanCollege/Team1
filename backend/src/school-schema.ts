@@ -43,7 +43,7 @@ export const schoolSchema = [
   ) ENGINE=InnoDB`,
   `CREATE TABLE IF NOT EXISTS school_teachers (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY, staff_code VARCHAR(40) NOT NULL UNIQUE,
-    name VARCHAR(150) NOT NULL, is_active TINYINT NOT NULL DEFAULT 1
+    name VARCHAR(150) NOT NULL, is_active TINYINT NOT NULL DEFAULT 1, email VARCHAR(254) NULL
   ) ENGINE=InnoDB`,
   `CREATE TABLE IF NOT EXISTS school_teacher_subjects (
     teacher_id INT UNSIGNED PRIMARY KEY, course_id INT UNSIGNED NOT NULL,
@@ -80,6 +80,8 @@ export const schoolSchema = [
 ];
 export async function ensureSchoolSchema(pool: Pool) {
   for (const sql of schoolSchema) await pool.query(sql);
+  const [teacherEmail]:any=await pool.query("SHOW COLUMNS FROM school_teachers LIKE 'email'");
+  if(!teacherEmail.length)await pool.query('ALTER TABLE school_teachers ADD COLUMN email VARCHAR(254) NULL');
   await pool.query(`CREATE TABLE IF NOT EXISTS school_student_cards (
     student_user_id INT UNSIGNED PRIMARY KEY, token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
     FOREIGN KEY(student_user_id) REFERENCES users(id) ON DELETE CASCADE

@@ -39,7 +39,7 @@ try{
  await pool.query("INSERT INTO school_terms VALUES(1,1)");
  await pool.query("INSERT INTO school_classes VALUES(1,1,'6','A',1),(2,1,'6','B',1)");
  await pool.query("INSERT INTO school_memberships(student_user_id,year_id,class_id,starts_on) VALUES(4,1,1,'2026-04-15'),(5,1,1,'2026-04-15'),(6,1,2,'2026-04-15')");
- await pool.query("INSERT INTO school_teachers VALUES(1,'REVIEW-T01','Asha Example',1),(2,'REVIEW-T02','Bikash Example',1)");
+ await pool.query("INSERT INTO school_teachers(id,staff_code,name,is_active) VALUES(1,'REVIEW-T01','Asha Example',1),(2,'REVIEW-T02','Bikash Example',1)");
  await pool.query('INSERT INTO school_teacher_accounts VALUES(2,1),(3,2)');
  await pool.query("INSERT INTO courses VALUES(1,'MATH','Mathematics',1),(2,'ENG','English',1)");
  await pool.query("INSERT INTO course_offerings VALUES(1,1,1,NULL,'Asha Example','A'),(2,1,1,NULL,'Asha Example','B'),(3,2,1,NULL,'Bikash Example','B')");

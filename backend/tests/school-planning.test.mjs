@@ -10,7 +10,7 @@ import {randomBytes} from 'node:crypto';
 import {createDatabaseApp} from '../dist/database-app.js';
 import {canteenMenuSchema} from '../dist/canteen-menu.js';
 import {canteenInfoSchema} from '../dist/canteen-info.js';
-import {resetSchema} from '../dist/password-resets.js';
+import {mysqlResets,resetSchema} from '../dist/password-resets.js';
 import {favouritesSchema} from '../dist/job-favourites.js';
 import {ensureActivitySchema} from '../dist/activity-log.js';
 import {ensureSchoolSchema} from '../dist/school-schema.js';
@@ -84,7 +84,7 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
     await sql('INSERT INTO student_semesters VALUES(2,1),(3,1),(5,1)');
     await sql("INSERT INTO class_schedules VALUES(1,1,1,'09:00','10:00','Legacy location'),(2,2,1,'09:00','10:00','Other location')");
     const before=JSON.stringify({users:await sql('SELECT * FROM users ORDER BY id'),profiles:await sql('SELECT * FROM student_profiles ORDER BY user_id'),offerings:await sql('SELECT * FROM course_offerings ORDER BY id')});
-    await ensureSchoolSchema(pool);await ensureSchoolSchema(pool);await ensureTeacherSchema(pool);await ensureTeacherSchema(pool);
+    await ensureSchoolSchema(pool);await sql('ALTER TABLE school_teachers DROP COLUMN email');await ensureSchoolSchema(pool);assert.equal((await sql("SHOW COLUMNS FROM school_teachers LIKE 'email'")).length,1);await ensureTeacherSchema(pool);await ensureTeacherSchema(pool);
     assert.equal(JSON.stringify({users:await sql('SELECT * FROM users ORDER BY id'),profiles:await sql('SELECT * FROM student_profiles ORDER BY user_id'),offerings:await sql('SELECT * FROM course_offerings ORDER BY id')}),before);
     function app(){return createDatabaseApp(pool,{today:()=>today,jobs:async page=>({jobs:[],total:0,page,pageSize:30,fetchedAt:new Date().toISOString()})});}
     server=app().listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
@@ -227,17 +227,17 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
     });
     await t.test('teacher creation persists a catalog subject before any timetable assignment',async()=>{
       const teacher=(await mutate('/admin/school/teachers','POST',{name:'Fictional Subject Teacher',staff_code:'SUBJECT-01',course_id:3},201)).id;
-      await mutate('/admin/school/teachers/'+teacher,'PUT',{name:'Revised Teacher',staff_code:'SUBJECT-EDIT',course_id:3});
+      await mutate('/admin/school/teachers/'+teacher,'PUT',{name:'Revised Teacher',staff_code:'SUBJECT-EDIT',course_id:3,email:'teacher@example.test'});
       assert.equal((await sql('SELECT name FROM school_teachers WHERE id=?',[teacher]))[0].name,'Revised Teacher');
       await mutate('/admin/school/teachers/'+teacher,'PUT',{name:'Invalid edit',staff_code:'SUBJECT-EDIT',course_id:999999},400);
       assert.equal((await sql('SELECT name FROM school_teachers WHERE id=?',[teacher]))[0].name,'Revised Teacher');
       const directory=await data('/admin/school/teacher-directory?year_id='+yearId);
       const saved=directory.teachers.find(t=>t.id===teacher);
-      assert.equal(saved.subject_course_id,3);
+      assert.equal(saved.subject_course_id,3);assert.equal(saved.email,'teacher@example.test');
       assert.ok(saved.subject_name);
       assert.equal(directory.assignments.filter(a=>a.teacher_id===teacher).length,0);
       const before=(await sql('SELECT COUNT(*) total FROM school_teachers'))[0].total;
-      await mutate('/admin/school/teachers','POST',{name:'Invalid Subject',staff_code:'SUBJECT-BAD',course_id:999999},400);
+      await mutate('/admin/school/teachers','POST',{name:'Invalid Subject',staff_code:'SUBJECT-BAD',course_id:999999},400);await mutate('/admin/school/teachers','POST',{name:'Invalid Email',staff_code:'EMAIL-BAD',email:'not-an-email',course_id:3},400);
       assert.equal((await sql('SELECT COUNT(*) total FROM school_teachers'))[0].total,before);
       assert.equal((await sql('SELECT course_id FROM school_teacher_subjects WHERE teacher_id=?',[teacher]))[0].course_id,3);
       await sql('DELETE FROM school_teacher_subjects WHERE teacher_id=?',[teacher]);
@@ -450,6 +450,23 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
        await signTeacher('teacher_one_updated','teacher');
        assert.equal((await request(path,'PUT',{login_id:'teacher_one'})).status,200);
        await signTeacher('teacher_one','teacher');
+      });
+      await t.test('teacher resets tolerate mixed email collations and require administrator identity review',async()=>{
+       await sql('ALTER TABLE student_profiles MODIFY email VARCHAR(254) CHARACTER SET latin1 COLLATE latin1_swedish_ci');
+       await sql('ALTER TABLE school_parent_profiles MODIFY email VARCHAR(254) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL');
+       await sql('UPDATE school_teachers SET email=? WHERE id=?',['Teacher.One@Example.test',firstTeacher]);
+       const originalHash=(await sql('SELECT password_hash FROM users WHERE id=?',[userId]))[0].password_hash,store=mysqlResets(pool);
+       await store.request('nonexistent_fixture','nobody@example.test');await store.request('teacher_one','wrong@example.test');assert.equal((await store.pending()).some(r=>r.user_id===userId),false);
+       assert.equal((await request('/auth/password-reset-requests','POST',{login_id:'teacher_one',email:' TEACHER.ONE@EXAMPLE.TEST '},null)).status,200);
+       const pending=(await store.pending()).find(r=>r.user_id===userId);assert.ok(pending);assert.equal(pending.email,'Teacher.One@Example.test');
+       await store.request('teacher_one','teacher.one@example.test');assert.equal((await store.pending()).filter(r=>r.user_id===userId).length,1);
+       const path='/admin/password-reset-requests/'+pending.id+'/resolve';
+       assert.equal((await request(path,'POST',{action:'reset',password:'new-teacher-password',identity_verified:false})).status,400);
+       assert.equal((await request(path,'POST',{action:'reset',password:'new-teacher-password',identity_verified:true})).status,200);
+       assert.equal((await request('/teacher/dashboard','GET',undefined,'teacher')).status,401);
+       assert.equal((await request('/auth/login','POST',{login_id:'teacher_one',password:'new-teacher-password'},null)).status,200);
+       await sql('UPDATE users SET password_hash=? WHERE id=?',[originalHash,userId]);await signTeacher('teacher_one','teacher');
+       await sql('UPDATE school_teachers SET is_active=0 WHERE id=?',[firstTeacher]);await store.request('teacher_one','teacher.one@example.test');assert.equal((await store.pending()).some(r=>r.user_id===userId),false);await sql('UPDATE school_teachers SET is_active=1 WHERE id=?',[firstTeacher]);
       });
       await t.test('profile QR references are stable, private and limited to active assigned staff',async()=>{
        const originalToday=today;try{

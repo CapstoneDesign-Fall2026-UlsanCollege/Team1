@@ -13,6 +13,11 @@ export function schoolText(value: unknown, max: number, label: string): string {
   if (typeof value !== 'string' || !value.trim() || value.trim().length > max) throw new ScheduleError(400, `Enter ${label} (1–${max} characters).`);
   return value.trim();
 }
+export function teacherEmail(value:unknown):string|null {
+  if(value==null||value==='')return null;
+  if(typeof value!=='string'||value.trim().length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(value.trim()))throw new ScheduleError(400,'Enter a valid teacher email address.');
+  return value.trim().toLowerCase();
+}
 export function schoolId(value: unknown): number {
   if (!Number.isSafeInteger(value) || Number(value) < 1) throw new ScheduleError(400, 'Choose a valid record.');
   return Number(value);
@@ -238,7 +243,7 @@ export function schoolPlanningRouter(pool: Pool, today: () => string = schoolDat
   });
   router.get('/admin/school/teacher-directory',async(req,res)=>{
     const yearId=schoolId(Number(req.query.year_id));await year(pool,yearId);
-    const teachers=await rows(pool,'SELECT t.id,t.staff_code,t.name,t.is_active,c.id subject_course_id,c.course_code subject_code,c.course_name subject_name FROM school_teachers t LEFT JOIN school_teacher_subjects ts ON ts.teacher_id=t.id LEFT JOIN courses c ON c.id=ts.course_id ORDER BY t.name,t.id');
+    const teachers=await rows(pool,'SELECT t.id,t.staff_code,t.name,t.is_active,t.email,c.id subject_course_id,c.course_code subject_code,c.course_name subject_name FROM school_teachers t LEFT JOIN school_teacher_subjects ts ON ts.teacher_id=t.id LEFT JOIN courses c ON c.id=ts.course_id ORDER BY t.name,t.id');
     const assignments=await rows(pool,`SELECT ot.teacher_id,co.id offering_id,c.course_name,c.course_code,cl.id class_id,cl.grade_label,cl.name class_name,s.id semester_id,s.name term_name,
       DATE_FORMAT(s.start_date,'%Y-%m-%d') start_date,DATE_FORMAT(s.end_date,'%Y-%m-%d') end_date,
       cs.id meeting_id,cs.day_of_week,TIME_FORMAT(cs.start_time,'%H:%i') start_time,TIME_FORMAT(cs.end_time,'%H:%i') end_time
@@ -284,16 +289,16 @@ export function schoolPlanningRouter(pool: Pool, today: () => string = schoolDat
     await c.execute('INSERT INTO school_class_offerings(class_id,offering_id) VALUES(?,?)',[classId,offeringId]);
   }
   router.post('/admin/school/teachers',async(req,res)=>{
-    const name=schoolText(req.body.name,150,'a teacher name'),code=schoolText(req.body.staff_code,40,'a unique staff code');
-    const id=await mutate(pool,req.body.revision,async c=>{await requireSchool(c);const courseId=req.body.course_id==null?null:schoolId(req.body.course_id);if(courseId&&!(await rows(c,'SELECT id FROM courses WHERE id=?',[courseId])).length)throw new ScheduleError(400,'Choose an existing teaching subject.');const [r]=await c.execute<ResultSetHeader>('INSERT INTO school_teachers(staff_code,name) VALUES(?,?)',[code,name]);if(courseId)await c.execute('INSERT INTO school_teacher_subjects(teacher_id,course_id) VALUES(?,?)',[r.insertId,courseId]);return r.insertId;});
+    const name=schoolText(req.body.name,150,'a teacher name'),code=schoolText(req.body.staff_code,40,'a unique staff code'),email=teacherEmail(req.body.email);
+    const id=await mutate(pool,req.body.revision,async c=>{await requireSchool(c);const courseId=req.body.course_id==null?null:schoolId(req.body.course_id);if(courseId&&!(await rows(c,'SELECT id FROM courses WHERE id=?',[courseId])).length)throw new ScheduleError(400,'Choose an existing teaching subject.');const [r]=await c.execute<ResultSetHeader>('INSERT INTO school_teachers(staff_code,name,email) VALUES(?,?,?)',[code,name,email]);if(courseId)await c.execute('INSERT INTO school_teacher_subjects(teacher_id,course_id) VALUES(?,?)',[r.insertId,courseId]);return r.insertId;});
     res.status(201).json({id,message:'Teacher added to the directory.'});
   });
   router.put('/admin/school/teachers/:id',async(req,res)=>{
-    const id=schoolId(Number(req.params.id)),name=schoolText(req.body.name,150,'a teacher name'),code=schoolText(req.body.staff_code,40,'a unique staff code'),courseId=req.body.course_id?schoolId(req.body.course_id):null;
+    const id=schoolId(Number(req.params.id)),name=schoolText(req.body.name,150,'a teacher name'),code=schoolText(req.body.staff_code,40,'a unique staff code'),email=teacherEmail(req.body.email),courseId=req.body.course_id?schoolId(req.body.course_id):null;
     await mutate(pool,req.body.revision,async c=>{
       if(!(await rows(c,'SELECT id FROM school_teachers WHERE id=? FOR UPDATE',[id])).length)throw new ScheduleError(404,'Teacher not found.');
       if(courseId&&!(await rows(c,'SELECT id FROM courses WHERE id=?',[courseId])).length)throw new ScheduleError(400,'Choose an existing teaching subject.');
-      await c.execute('UPDATE school_teachers SET name=?,staff_code=? WHERE id=?',[name,code,id]);
+      await c.execute('UPDATE school_teachers SET name=?,staff_code=?,email=? WHERE id=?',[name,code,email,id]);
       await c.execute('DELETE FROM school_teacher_subjects WHERE teacher_id=?',[id]);if(courseId)await c.execute('INSERT INTO school_teacher_subjects(teacher_id,course_id) VALUES(?,?)',[id,courseId]);
     });res.json({message:'Teacher details updated. Saved class assignments remain unchanged.'});
   });

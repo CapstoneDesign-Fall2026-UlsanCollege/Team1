@@ -36,7 +36,7 @@ async function resolve(action: 'reset' | 'reject') {
   <section class="card reset-panel">
     <template v-if="!admin">
       <p class="eyebrow">ACCOUNT HELP</p><h2>Forgot password?</h2>
-      <p class="muted">Enter your student or parent login ID and the email saved in your profile. An administrator will review your request and verify your identity.</p>
+      <p class="muted">Enter your student, parent or teacher login ID and the email saved in your profile. An administrator will review your request and verify your identity. If no email is registered, contact your school administrator.</p>
       <form v-if="!message" @submit.prevent="requestReset">
         <label for="reset-login">Login ID<input id="reset-login" v-model="login" required maxlength="50" autocomplete="username" :disabled="busy"></label>
         <label for="reset-email">Registered email<input id="reset-email" v-model="email" type="email" required maxlength="254" autocomplete="email" :disabled="busy"></label>
