@@ -164,6 +164,9 @@ export function teacherWorkspaceRouter(pool:Pool,invalidate:(id:number)=>void,to
  async function noticeClass(db:DB,teacherId:number,classId:number,date:string){
   if(!(await assignments(db,teacherId,date)).some(a=>a.class_id===classId)&&!(await homerooms(db,teacherId,date)).some(a=>a.class_id===classId))throw new ScheduleError(403,'This class is not assigned to you.');
  }
+ router.get('/teacher/school-notices',async(_req,res)=>{
+  const date=today();res.json({notices:await rows(pool,"SELECT id,title,message,DATE_FORMAT(starts_on,'%Y-%m-%d') starts_on,DATE_FORMAT(ends_on,'%Y-%m-%d') ends_on FROM school_notices WHERE published=1 AND starts_on<=? AND ends_on>=? ORDER BY starts_on DESC,id DESC LIMIT 100",[date,date])});
+ });
  router.get('/teacher/classes/:id/notices',async(req,res)=>{
   const classId=schoolId(Number(req.params.id));await noticeClass(pool,res.locals.teacher.id,classId,today());
   res.json({notices:await rows(pool,`SELECT n.id,n.class_id,n.teacher_id,n.title,n.message,n.published,n.version,

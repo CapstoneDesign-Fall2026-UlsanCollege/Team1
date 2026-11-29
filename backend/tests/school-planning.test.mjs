@@ -468,6 +468,15 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
        await sql('UPDATE users SET password_hash=? WHERE id=?',[originalHash,userId]);await signTeacher('teacher_one','teacher');
        await sql('UPDATE school_teachers SET is_active=0 WHERE id=?',[firstTeacher]);await store.request('teacher_one','teacher.one@example.test');assert.equal((await store.pending()).some(r=>r.user_id===userId),false);await sql('UPDATE school_teachers SET is_active=1 WHERE id=?',[firstTeacher]);
       });
+      await t.test('teachers read current published administrator notices without gaining admin access',async()=>{
+       const prefix='Teacher notice boundary ';
+       for(const [suffix,published,start,end]of [['current',true,today,today],['draft',false,today,today],['future',true,'2027-12-01','2027-12-31'],['expired',true,'2025-01-01','2025-01-02']]){
+        assert.equal((await request('/admin/notices','POST',{title:prefix+suffix,message:'Fictional school announcement',published,starts_on:start,ends_on:end})).status,201);
+       }
+       const notices=(await data('/teacher/school-notices','teacher')).notices.filter(n=>n.title.startsWith(prefix));assert.deepEqual(notices.map(n=>n.title),[prefix+'current']);
+       assert.equal((await request('/teacher/school-notices','GET',undefined,'alice')).status,403);
+       assert.equal((await request('/admin/notices','POST',{title:'Forbidden',message:'No',published:true,starts_on:today,ends_on:today},'teacher')).status,403);
+      });
       await t.test('profile QR references are stable, private and limited to active assigned staff',async()=>{
        const originalToday=today;try{
        const own=await data('/student/id-card','alice'),other=await data('/student/id-card','bob');
