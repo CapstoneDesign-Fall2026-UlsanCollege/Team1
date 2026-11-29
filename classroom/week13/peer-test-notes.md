@@ -1,8 +1,16 @@
-# Peer Test Notes — actual independent trial pending
+# Peer Test Notes
 
-No non-author Week 13 trial has been reported. [Assistant verification](verification.md) is separate; do not mark it as a completed peer pass.
+Ansh Sharma (@anshsharma123) reported an assisted setup attempt on November 29. The uncoached handoff trial remains pending. [Assistant verification](verification.md) records separate checks.
 
-## Route to give the reader
+## Ansh’s assisted setup attempt
+
+- Starting point: fresh clone at `7f399fc`, Windows PowerShell 5.1, Node.js v26.13.0. The setup guide specifies Node.js 24.
+- The README link to the Setup Guide was clear. Both package installs and both builds completed.
+- Expected: the disposable demo prints its local URL and fixture login details. Actual: startup stopped with `AUTH_SWITCH_PLUGIN_ERROR` for `auth_gssapi_client`. Browser and teacher-to-student checks were unreached.
+- Help: AI guidance through the written steps. No teammate walkthrough.
+- Next check: verify a supported local configuration on Node.js 24, document how to handle the observed error, and have a reader repeat the step. [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) and [terminal screenshot](evidence/ansh-week13-setup-blocker.png).
+
+## Route for the pending uncoached trial
 
 Begin at [README](../../README.md), then [setup](../../docs/setup-guide.md). If local MySQL privileges permit, run the disposable demo and try teacher homework → student read. Otherwise use a read/understand route: locate the frozen promise, the teacher→student boundary/test in [architecture](../../docs/architecture.md), and the single area map. Record view/understand only if no app was run.
 

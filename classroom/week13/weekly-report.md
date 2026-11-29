@@ -18,12 +18,13 @@ Keep the [final promise](../final-demo-roadmap.md#final-demo-promise) fixed. Rep
 | Student | Current evidence | Confirmation |
 | --- | --- | --- |
 | Galan Bishal (@bishal482) | Directed priorities, requested course/README/roadmap work and publication; [receipt](individual-evidence.md) | Codex implementation/testing disclosed |
+| Ansh Sharma (@anshsharma123) | Attempted the fresh-clone handoff. Installs and builds completed, then the disposable demo stopped at database authentication. | [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) with terminal screenshot. AI setup guidance disclosed. |
 
 Other members add their own actual Week 13 work, exact login and direct proof. No proxy personal result is invented.
 
 ## Risks and next actions
 
-Permanent baseline/first-admin artifacts remain absent despite historical #77 closure. Disposable fictional demo is available but is not a permanent-install fallback. Independent reader trial and latest-release human role acceptance remain pending. No permanent-install fallback verified. [Definitions of Done/reminders](issues-and-reminders.md).
+Permanent baseline/first-admin artifacts remain absent despite historical #77 closure. Disposable fictional demo is available but is not a permanent-install fallback. Ansh’s assisted attempt identified a local database authentication blocker. The uncoached reader trial and latest-release human role acceptance remain pending. No permanent-install fallback verified. [Definitions of Done/reminders](issues-and-reminders.md).
 
 Earlier QA: [Galan result](../week12/galan-qa-result.md), [Week 12 report](../week12/weekly-report.md). Documentation PR review and actual non-author trial are separate from prepared documents.
 

@@ -9,8 +9,8 @@ Read: [course overview](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/
 | README/setup | [README](../../README.md), [ordered setup and expected results](../../docs/setup-guide.md) |
 | Architecture and single area map | [Architecture](../../docs/architecture.md), [canonical audit](../week10/ai-use-and-code-ownership-audit.md#codebase-area-map--current-source-of-truth), [addendum](ai-use-and-code-ownership-audit.md) |
 | Final features and proof | [Feature list](final-feature-list.md), [verification](verification.md) |
-| Independent trial | [Peer notes - actual tester pending](peer-test-notes.md) |
-| Report/contributions | [Weekly report](weekly-report.md), [Galan evidence](individual-evidence.md) |
+| Independent trial | [Peer notes and pending uncoached trial](peer-test-notes.md) |
+| Report/contributions | [Weekly report](weekly-report.md), [Galan evidence](individual-evidence.md), [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) |
 | Release and follow-up | [Release](release.md), [issues/reminders](issues-and-reminders.md), [final handoff](final-handoff.md) |
 
-Assistant checks are not independent acceptance. Human-trial items stay pending until actual results are supplied.
+Ansh’s assisted setup attempt is recorded in the Peer Test Notes. The uncoached trial remains pending.
