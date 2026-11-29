@@ -151,6 +151,22 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
       await mutate('/admin/school/terms/1','PUT',{name:term.name,start_date:'2026-09-02',end_date:term.end_date},409);
       assert.equal((await sql('SELECT id FROM course_offerings WHERE semester_id=1')).length,2);
     });
+    await t.test('batch class creation validates grades, skips existing sections and rejects stale saves',async()=>{
+      const path='/admin/school/classes/batch';
+      const first=await mutate(path,'POST',{year_id:yearId,name:'Batch',grades:[1,2,10]},201);
+      assert.deepEqual(first.created,[1,2,10]);assert.deepEqual(first.skipped,[]);
+      const repeated=await mutate(path,'POST',{year_id:yearId,name:'Batch',grades:[1,2,3]},201);
+      assert.deepEqual(repeated.created,[3]);assert.deepEqual(repeated.skipped,[1,2]);
+      const count=Number((await sql('SELECT COUNT(*) n FROM school_classes WHERE year_id=?',[yearId]))[0].n);
+      await mutate(path,'POST',{year_id:yearId,name:'Batch',grades:[4,11]},400);
+      await mutate(path,'POST',{year_id:yearId,name:'Batch',grades:[4,4]},400);
+      assert.equal(Number((await sql('SELECT COUNT(*) n FROM school_classes WHERE year_id=?',[yearId]))[0].n),count);
+      const revision=(await data('/admin/school')).revision;
+      await mutate(path,'POST',{year_id:yearId,name:'Batch',grades:[4]},201);
+      assert.equal((await request(path,'POST',{year_id:yearId,name:'Batch',grades:[5],revision})).status,409);
+      assert.equal((await request(path,'POST',{year_id:yearId,name:'Batch',grades:[5],revision},'alice')).status,403);
+      await sql("DELETE FROM school_classes WHERE year_id=? AND name='Batch'",[yearId]);
+    });
     await t.test('student academic scope follows explicit class membership, not legacy major or forged IDs',async()=>{
       await mutate('/admin/school/students/2/membership','PUT',{year_id:yearId,class_id:classA,starts_on:'2026-09-01'});
       await mutate('/admin/school/students/3/membership','PUT',{year_id:yearId,class_id:classB,starts_on:'2026-09-01'});

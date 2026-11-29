@@ -175,6 +175,17 @@ export function schoolPlanningRouter(pool: Pool, today: () => string = schoolDat
       const [r]=await c.execute<ResultSetHeader>('INSERT INTO school_classes(year_id,grade_label,name,is_active) VALUES(?,?,?,?)',[yearId,grade,name,input.is_active?1:0]);return r.insertId;
     });
   }
+  router.post('/admin/school/classes/batch',async(req,res)=>{
+    const yearId=schoolId(req.body?.year_id),name=req.body?.name==null||req.body.name===''?'':schoolText(req.body.name,50,'a class label'),grades=req.body?.grades;
+    if(!Array.isArray(grades)||!grades.length||grades.length>10||grades.some(g=>!Number.isInteger(g)||g<1||g>10)||new Set(grades).size!==grades.length)throw new ScheduleError(400,'Select different grades from 1 to 10.');
+    const result=await mutate(pool,req.body.revision,async c=>{
+      await year(c,yearId);const created:number[]=[],skipped:number[]=[];
+      for(const grade of [...grades].sort((a,b)=>a-b)){
+        if((await rows(c,'SELECT id FROM school_classes WHERE year_id=? AND grade_label=? AND name=?',[yearId,String(grade),name])).length){skipped.push(grade);continue;}
+        await c.execute('INSERT INTO school_classes(year_id,grade_label,name,is_active) VALUES(?,?,?,1)',[yearId,String(grade),name]);created.push(grade);
+      }return {created,skipped};
+    });res.status(201).json({...result,message:result.created.length+' classes created; '+result.skipped.length+' already existed.'});
+  });
   router.post('/admin/school/classes',async(req,res)=>res.status(201).json({id:await saveClass(req.body),message:'Homeroom class created.'}));
   router.put('/admin/school/classes/:id',async(req,res)=>res.json({id:await saveClass(req.body,schoolId(Number(req.params.id))),message:'Homeroom class updated.'}));
 
