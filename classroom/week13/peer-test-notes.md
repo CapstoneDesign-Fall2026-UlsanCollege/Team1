@@ -1,6 +1,6 @@
 # Peer Test Notes
 
-Ansh Sharma (@anshsharma123) reported an assisted setup attempt on November 29. The uncoached handoff trial remains pending. [Assistant verification](verification.md) records separate checks.
+Ansh Sharma (@anshsharma123) reported an assisted setup attempt on November 29. Ujjal Poudel later reported a scoped cross-team review of the hosted application and documentation. A wholly uncoached local setup trial remains pending. [Assistant verification](verification.md) records separate checks.
 
 ## Ansh’s assisted setup attempt
 
@@ -9,6 +9,12 @@ Ansh Sharma (@anshsharma123) reported an assisted setup attempt on November 29. 
 - Expected: the disposable demo prints its local URL and fixture login details. Actual: startup stopped with `AUTH_SWITCH_PLUGIN_ERROR` for `auth_gssapi_client`. Browser and teacher-to-student checks were unreached.
 - Help: AI guidance through the written steps. No teammate walkthrough.
 - Next check: verify a supported local configuration on Node.js 24, document how to handle the observed error, and have a reader repeat the step. [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) and [terminal screenshot](evidence/ansh-week13-setup-blocker.png).
+
+## Ujjal’s cross-team review
+
+- **Tester and access:** Ujjal Poudel (@ujjalpoudel75), Team 4, December 2, 2026 (KST). The reviewer reports using the hosted app, authorized fictional homework, and the public project documents. Exact deployed SHA, device and browser version were not supplied.
+- **Steps and result:** Ujjal reported 8/8 scoped cases passed, including public login-page access, signed-in role navigation, fictional teacher-to-student homework read-back after refresh, and finding the setup, architecture, canonical area map and checks. Parent navigation was optional. The documentation check was AI-guided. No specific confusion or fresh screenshots were reported. [Consolidated result](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/issues/120).
+- **Limits and next check:** The review did not run a fresh local setup or exercise the canteen draft-to-published-to-withdrawn sequence. [Bal Raju's handoff change](coderraaju-week13-individual-evidence.md) links that sequence and its focused test. [Codex’s isolated MySQL run](evidence/coderraaju-week13-canteen-mysql.txt) passed all 15 tests, including the publication lifecycle. A non-author can repeat the route and record the exact revision and observed result. Permanent setup evidence remains unverified.
 
 ## Route for the pending uncoached trial
 
