@@ -14,6 +14,13 @@ Keep the [final promise](../final-demo-roadmap.md#final-demo-promise) fixed. Rep
 
 [Code b258c29](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/commit/b258c29) unifies role navigation/styles, protects drafts and recovers from slow/partial reads. 49 frontend and 47 isolated school tests passed; build outputs linked in verification. [Week 12 pictures](../week12/bishal_check/README.md) are historical.
 
+### Student and Parent video guides
+
+Bal Raju recorded and uploaded the Student and Parent walkthroughs on December 2. Both are linked under **Using Video Guidance** in the [StudentHub README](../../README.md) and stored together in [classroom/User_guideline/Videos](../User_guideline/Videos/).
+
+- Student walkthrough — [Watch on Google Drive](https://drive.google.com/file/d/1bVMpQP2zX_ykx6nxDsdCMM_p9BppnmA5/view?usp=sharing) · [GitHub MP4](../User_guideline/Videos/Recording%202026-12-02%20125232.mp4)
+- Parent walkthrough — [Watch on Google Drive](https://drive.google.com/file/d/18Q0IbmNkHV_Ul7O_q90eBsXrvJpKIHZR/view?usp=sharing) · [GitHub MP4](../User_guideline/Videos/Recording%202026-12-02%20130647.mp4). Parent access remains optional in the final demo.
+
 ## Individual contributions
 
 | Student | Current evidence | Confirmation |
@@ -21,8 +28,7 @@ Keep the [final promise](../final-demo-roadmap.md#final-demo-promise) fixed. Rep
 | Galan Bishal (@bishal482) | Directed priorities, requested course/README/roadmap work and publication; [receipt](individual-evidence.md) | Codex implementation/testing disclosed |
 | Ansh Sharma (@anshsharma123) | Attempted the fresh-clone handoff. Installs and builds completed, then the disposable demo stopped at database authentication. Also recorded the [Ansh Admin and Teacher guide](../Ansh%20Admin%20and%20Teacher%20guide/). | [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) with terminal screenshot. AI setup guidance disclosed. |
 | Buddha Raj Giri (@BudhaRajgiri) | Reviewed the README, setup guide, architecture handoff and canonical area map; needed guided explanation of the frontend/API/backend/database connection. | [Individual review evidence](evidence/BudhaRajgiri/Week13-Individual-Evidence.md). No fresh setup, tests, deployment check or independent handoff is claimed. |
-
-| Bal Raju (@CoderRaaju) | Added a repeatable handoff route for canteen publication and student read-back, with the focused test linked from architecture. | [Week 13 individual evidence](coderraaju-week13-individual-evidence.md). Codex reviewed sources and drafted the change. [Isolated MySQL output](evidence/coderraaju-week13-canteen-mysql.txt) records 15 passes, 0 failures, 0 skips (Codex-run). [Local browser output](evidence/coderraaju-week13-canteen-browser.txt) records draft, publish and withdrawal checks passed (Codex-run). Human retest pending. |
+| Bal Raju (@CoderRaaju) | Added a repeatable handoff route for canteen publication and student read-back, with the focused test linked from architecture. Recorded and uploaded the [Student and Parent video guides](#student-and-parent-video-guides). | [Week 13 individual evidence](coderraaju-week13-individual-evidence.md). Codex reviewed sources and drafted the change. [Isolated MySQL output](evidence/coderraaju-week13-canteen-mysql.txt) records 15 passes, 0 failures, 0 skips (Codex-run). [Local browser output](evidence/coderraaju-week13-canteen-browser.txt) records draft, publish and withdrawal checks passed (Codex-run). Human retest pending. |
 
 
 ## Risks and next actions
