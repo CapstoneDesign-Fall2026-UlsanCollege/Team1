@@ -1,0 +1,112 @@
+Revision: 6ba60deb1138716846304b5b724454e597b3ccb9
+Node.js: v24.22.3
+npm: 11.19.1
+MySQL: 8.4.13
+Environment: Debian 13, disposable local MySQL container, fictional test data
+Preparation: npm ci --prefix backend; npm run build --prefix backend
+From backend/: RUN_MENU_DB_TESTS=1 node --test --test-reporter=tap tests/canteen-menu.test.mjs
+
+TAP version 13
+# Subtest: menu dates use Nepal time and reject impossible calendar dates
+ok 1 - menu dates use Nepal time and reject impossible calendar dates
+  ---
+  duration_ms: 18.601299
+  type: 'test'
+  ...
+# Subtest: menu validation rejects invalid prices, names, IDs and oversized lists
+ok 2 - menu validation rejects invalid prices, names, IDs and oversized lists
+  ---
+  duration_ms: 0.994458
+  type: 'test'
+  ...
+# Subtest: canteen hours and closure notices validate without inventing hours
+ok 3 - canteen hours and closure notices validate without inventing hours
+  ---
+  duration_ms: 0.520058
+  type: 'test'
+  ...
+# Subtest: isolated MySQL daily menu lifecycle
+    # Subtest: anonymous, student and academic admin access is enforced
+    ok 1 - anonymous, student and academic admin access is enforced
+      ---
+      duration_ms: 30.352707
+      type: 'test'
+      ...
+    # Subtest: draft, publish, edit and unpublish survive database reads
+    ok 2 - draft, publish, edit and unpublish survive database reads
+      ---
+      duration_ms: 41.314628
+      type: 'test'
+      ...
+    # Subtest: server restart retains the saved menu; date rollover hides yesterday
+    ok 3 - server restart retains the saved menu; date rollover hides yesterday
+      ---
+      duration_ms: 323.980247
+      type: 'test'
+      ...
+    # Subtest: invalid writes roll back without creating a menu
+    ok 4 - invalid writes roll back without creating a menu
+      ---
+      duration_ms: 12.006695
+      type: 'test'
+      ...
+    # Subtest: simultaneous first writes and stale edits cannot overwrite a menu
+    ok 5 - simultaneous first writes and stale edits cannot overwrite a menu
+      ---
+      duration_ms: 15.059861
+      type: 'test'
+      ...
+    # Subtest: item availability persists, retains name/price and stays isolated by date
+    ok 6 - item availability persists, retains name/price and stays isolated by date
+      ---
+      duration_ms: 322.300798
+      type: 'test'
+      ...
+    # Subtest: canteen information drafts, Nepal weekday hours and dated closure notices persist
+    ok 7 - canteen information drafts, Nepal weekday hours and dated closure notices persist
+      ---
+      duration_ms: 347.032166
+      type: 'test'
+      ...
+    # Subtest: saved item suggestions use latest NPR prices and require canteen access
+    ok 8 - saved item suggestions use latest NPR prices and require canteen access
+      ---
+      duration_ms: 14.680832
+      type: 'test'
+      ...
+    # Subtest: multi-day copy creates missing drafts and skips existing dates without overwriting
+    ok 9 - multi-day copy creates missing drafts and skips existing dates without overwriting
+      ---
+      duration_ms: 32.271439
+      type: 'test'
+      ...
+    # Subtest: legacy won prices survive currency migration
+    ok 10 - legacy won prices survive currency migration
+      ---
+      duration_ms: 15.895195
+      type: 'test'
+      ...
+    1..10
+ok 4 - isolated MySQL daily menu lifecycle
+  ---
+  duration_ms: 1602.597572
+  type: 'test'
+  ...
+# Subtest: reader menu dates cover today plus four calendar days only
+ok 5 - reader menu dates cover today plus four calendar days only
+  ---
+  duration_ms: 0.272983
+  type: 'test'
+  ...
+1..5
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1793.824058
+
+Test exit status: 0
+Remaining studenthub_menu_test_ schemas after suite: 0
