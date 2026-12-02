@@ -23,8 +23,8 @@ The issue I previously reported has now been resolved, according to my latest ch
 | Previously reported problem | In-app Refresh returned the user to the homepage |
 | Current status | Reporter confirms the issue is resolved |
 | Mobile refresh screenshots | To be added by Buddha Raj Giri |
-| Device model / OS | To be recorded with the screenshots |
-| Browser and version | To be recorded with the screenshots |
+| Device model / OS | iPhone (exact model and iOS version not recorded) |
+| Browser and version | Google Chrome on iPhone (exact version not recorded) |
 | Page tested and result | To be recorded with the screenshots |
 
 ### Screenshot evidence to add
