@@ -20,18 +20,16 @@ Keep the [final promise](../final-demo-roadmap.md#final-demo-promise) fixed. Rep
 | --- | --- | --- |
 | Galan Bishal (@bishal482) | Directed priorities, requested course/README/roadmap work and publication; [receipt](individual-evidence.md) | Codex implementation/testing disclosed |
 | Ansh Sharma (@anshsharma123) | Attempted the fresh-clone handoff. Installs and builds completed, then the disposable demo stopped at database authentication. | [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) with terminal screenshot. AI setup guidance disclosed. |
-
-
 | Buddha Raj Giri (@BudhaRajgiri) | Reviewed the README, setup guide, architecture handoff and canonical area map; needed guided explanation of the frontend/API/backend/database connection. | [Individual review evidence](evidence/BudhaRajgiri/Week13-Individual-Evidence.md). No fresh setup, tests, deployment check or independent handoff is claimed. |
 
-Other members add their own actual Week 13 work, exact login and direct proof. No proxy personal result is invented.
+| Bal Raju (@CoderRaaju) | Added a repeatable handoff route for canteen publication and student read-back, with the focused test linked from architecture. | [Week 13 individual evidence](coderraaju-week13-individual-evidence.md). Codex reviewed sources and drafted the change. Human retest pending. |
 
 ## Risks and next actions
 
-Permanent baseline/first-admin artifacts remain absent despite historical #77 closure. Disposable fictional demo is available but is not a permanent-install fallback. Ansh’s assisted attempt identified a local database authentication blocker. The uncoached reader trial and latest-release human role acceptance remain pending. No permanent-install fallback verified. [Definitions of Done/reminders](issues-and-reminders.md).
+Permanent baseline/first-admin artifacts remain absent despite historical #77 closure. Disposable fictional demo is available but is not a permanent-install fallback. Ansh’s assisted attempt identified a local database authentication blocker. [Ujjal's cross-team review](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/issues/120) reports 8/8 scoped cases passed, including hosted role navigation and fictional homework read-back. Exact deployed revision and a wholly uncoached local setup trial remain unverified. No permanent-install fallback verified. [Definitions of Done/reminders](issues-and-reminders.md).
 
 Earlier QA: [Galan result](../week12/galan-qa-result.md), [Week 12 report](../week12/weekly-report.md). Documentation PR review and actual non-author trial are separate from prepared documents.
 
 ## Publication result
 
-[PR #113](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/pull/113) merged; Railway Active and deployment successful for merge 65b92bf; public login page loaded. Both GitHub checks passed. [Direct revision/run links and observation limits](release.md). #110 closed; #111/#112 remain open for actual handoff/setup evidence.
+[PR #113](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/pull/113) merged; Railway Active and deployment successful for merge 65b92bf; public login page loaded. Both GitHub checks passed. [Direct revision/run links and observation limits](release.md). #110, #111 and #112 are closed on GitHub. See [Peer Test Notes](peer-test-notes.md) for the scope of the cross-team result and the remaining setup evidence.
