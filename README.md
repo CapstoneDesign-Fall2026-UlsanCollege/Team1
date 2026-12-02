@@ -6,8 +6,8 @@ A connected school workspace for Nepal middle and high schools. Administrators o
 
 
 Using Video Guidance:
-admin
-teacher
+[admin](https://drive.google.com/file/d/1NFCz-ZW97RvuynmXl3Z1b-o0PPRwlwAs/view?usp=drive_link)
+[teacher](https://drive.google.com/file/d/16FNOHjK8-DHzkydietjPZa6VP5GG93R7/view?usp=drive_link)
 canteen
 [student](https://drive.google.com/file/d/1bVMpQP2zX_ykx6nxDsdCMM_p9BppnmA5/view?usp=drive_link)
 parent
