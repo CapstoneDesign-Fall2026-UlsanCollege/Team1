@@ -10,6 +10,7 @@ Keep the [final promise](../final-demo-roadmap.md#final-demo-promise) fixed. Rep
 - [Single area map](../week10/ai-use-and-code-ownership-audit.md#codebase-area-map--current-source-of-truth), [AI addendum](ai-use-and-code-ownership-audit.md).
 - [Feature list](final-feature-list.md), [verification](verification.md), [peer notes](peer-test-notes.md), [handoff](final-handoff.md).
 - [Release](release.md), [issues/reminders](issues-and-reminders.md).
+- [outer_person review](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/blob/main/classroom/week13/special_thanks_to_ujjjal.md)
 
 [Code b258c29](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/commit/b258c29) unifies role navigation/styles, protects drafts and recovers from slow/partial reads. 49 frontend and 47 isolated school tests passed; build outputs linked in verification. [Week 12 pictures](../week12/bishal_check/README.md) are historical.
 
