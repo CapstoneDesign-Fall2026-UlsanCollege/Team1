@@ -22,7 +22,7 @@ Keep the [final promise](../final-demo-roadmap.md#final-demo-promise) fixed. Rep
 | Ansh Sharma (@anshsharma123) | Attempted the fresh-clone handoff. Installs and builds completed, then the disposable demo stopped at database authentication. | [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) with terminal screenshot. AI setup guidance disclosed. |
 | Buddha Raj Giri (@BudhaRajgiri) | Reviewed the README, setup guide, architecture handoff and canonical area map; needed guided explanation of the frontend/API/backend/database connection. | [Individual review evidence](evidence/BudhaRajgiri/Week13-Individual-Evidence.md). No fresh setup, tests, deployment check or independent handoff is claimed. |
 
-| Bal Raju (@CoderRaaju) | Added a repeatable handoff route for canteen publication and student read-back, with the focused test linked from architecture. | [Week 13 individual evidence](coderraaju-week13-individual-evidence.md). Codex reviewed sources and drafted the change. [Isolated MySQL output](evidence/coderraaju-week13-canteen-mysql.txt) records 15 passes, 0 failures, 0 skips (Codex-run). Human retest pending. |
+| Bal Raju (@CoderRaaju) | Added a repeatable handoff route for canteen publication and student read-back, with the focused test linked from architecture. | [Week 13 individual evidence](coderraaju-week13-individual-evidence.md). Codex reviewed sources and drafted the change. [Isolated MySQL output](evidence/coderraaju-week13-canteen-mysql.txt) records 15 passes, 0 failures, 0 skips (Codex-run). [Local browser output](evidence/coderraaju-week13-canteen-browser.txt) records draft, publish and withdrawal checks passed (Codex-run). Human retest pending. |
 
 ## Risks and next actions
 

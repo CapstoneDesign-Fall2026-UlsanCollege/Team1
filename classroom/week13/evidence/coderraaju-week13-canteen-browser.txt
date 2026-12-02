@@ -1,0 +1,10 @@
+Revision: 5dfd7a12ca80904a9651fbb827672e6fa16c4d2e
+Runner: Codex with Playwright, December 2, 2026 (KST)
+Chromium 156.0.8078.79; Debian 13; viewport 1280 × 800; isolated fictional fixture
+Owner starting state: no items saved for selected service date.
+Owner draft status: Draft · hidden from students.
+Draft: fresh student session showed The canteen head has not published a menu for this date yet. Check again after it is published.
+Published: fresh student session showed Week 13 fictional browser lunch, price 75, Available.
+Withdrawn: fresh student session showed The canteen head has not published a menu for this date yet. Check again after it is published.
+After owner reload: item and price persisted as an unpublished draft.
+Result: PASS

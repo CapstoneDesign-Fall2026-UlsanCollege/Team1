@@ -67,4 +67,17 @@ The check supports the published-canteen portion of the existing StudentHub demo
 
 The local run verified the canteen-to-student publication boundary on the recorded revision. A non-author browser retest of the revised handoff remains pending. Ujjal Poudel separately reported hosted student and canteen navigation, including access to a published menu and owner controls. His report did not exercise the draft/publish/withdraw sequence or record an exact deployed SHA. [Ujjal’s consolidated report](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/issues/120) · [Published release record](release.md)
 
-The Week 12 iPhone Safari walkthrough and Playwright screenshots retain their original dates and attribution. The Week 13 evidence for this assignment is the documentation diff, focused test source, and TAP output. Codex reviewed the route, drafted the updates, and ran the automated checks at Bal Raju’s request. [Week 12 browser and phone evidence](../week12/coderraaju-week12-individual-evidence.md) · [Week 13 AI-use record](ai-use-and-code-ownership-audit.md)
+The Week 12 iPhone Safari walkthrough and Playwright screenshots retain their original dates and attribution. The Week 13 evidence includes the documentation diff, focused test source, TAP output and the browser run below. Codex reviewed the route, drafted the updates, and ran the automated API and browser checks at Bal Raju’s request. [Week 12 browser and phone evidence](../week12/coderraaju-week12-individual-evidence.md) · [Week 13 AI-use record](ai-use-and-code-ownership-audit.md)
+
+
+## December 2 — actual local browser result
+
+**Runner and environment** Codex used Playwright with Chromium 156.0.8078.79 on Debian 13, viewport 1280 × 800, against the disposable fictional demo built at [`5dfd7a1`](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/commit/5dfd7a12ca80904a9651fbb827672e6fa16c4d2e). The canteen view started with no items. Each student observation used a fresh browser context and sign-in. [Browser output](evidence/coderraaju-week13-canteen-browser.txt)
+
+| Step | Expected | Actual |
+| --- | --- | --- |
+| Save draft | The canteen head can save the item and the student cannot see it. | Owner showed **Draft · hidden from students**. The student saw the no-published-menu message and the sample item was absent. |
+| Publish | The student sees the saved item, price and availability. | A fresh student session showed **Week 13 fictional browser lunch**, price **75**, and **Available**. |
+| Withdraw | The student no longer sees the item and the owner retains the draft. | A fresh student session returned to the no-published-menu message. After the owner reloaded, the item and price 75 remained in the unpublished draft. |
+
+**Result** All three browser checks passed locally. An independent human handoff retest remains pending.

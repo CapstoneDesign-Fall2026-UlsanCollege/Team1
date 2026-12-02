@@ -36,3 +36,8 @@ Prefer a student from another team; otherwise a teammate who did not write the i
 | Doc fix and same-step retest | Pending trial |
 
 Galan coordinates a volunteer, not an assumed tester. Due December 2 end of day. If blocked, record exact access limit rather than invent a pass. [Completion criteria](issues-and-reminders.md).
+
+
+## Local canteen browser check — December 2
+
+Codex used Chromium on the disposable fictional demo at `5dfd7a1`. Fresh student sign-ins showed no published menu after saving a draft, the fictional item priced 75 and marked Available after publication, and no published menu after withdrawal. The owner reloaded and found the item and price retained in the draft. [Browser output](evidence/coderraaju-week13-canteen-browser.txt). Human retest pending.
