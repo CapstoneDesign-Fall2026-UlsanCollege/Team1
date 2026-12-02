@@ -4,6 +4,14 @@ A connected school workspace for Nepal middle and high schools. Administrators o
 
 [Open StudentHub](https://team1-production.up.railway.app/) | [Start locally](docs/setup-guide.md) | [Week 13 evidence](classroom/week13/README.md) | [Final demo promise](classroom/final-demo-roadmap.md)
 
+
+Using Video Guidance:
+admin
+teacher
+canteen
+[student](https://drive.google.com/file/d/1bVMpQP2zX_ykx6nxDsdCMM_p9BppnmA5/view?usp=drive_link)
+parent
+
 ## Connected roles
 
 | Role | Current workflow |
