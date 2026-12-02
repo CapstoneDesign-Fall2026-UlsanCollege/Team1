@@ -19,8 +19,6 @@ Keep the [final promise](../final-demo-roadmap.md#final-demo-promise) fixed. Rep
 | --- | --- | --- |
 | Galan Bishal (@bishal482) | Directed priorities, requested course/README/roadmap work and publication; [receipt](individual-evidence.md) | Codex implementation/testing disclosed |
 | Ansh Sharma (@anshsharma123) | Attempted the fresh-clone handoff. Installs and builds completed, then the disposable demo stopped at database authentication. | [Ansh's Week 13 evidence](ansh-week13-individual-evidence.md) with terminal screenshot. AI setup guidance disclosed. |
-
-
 | Buddha Raj Giri (@BudhaRajgiri) | Reviewed the README, setup guide, architecture handoff and canonical area map; needed guided explanation of the frontend/API/backend/database connection. | [Individual evidence folder](evidence/BudhaRajgiri/Week13-Individual-Evidence.md). Refresh issue #109 is reported resolved; mobile screenshot evidence is pending upload. No fresh setup, tests, deployment check or independent handoff is claimed. |
 
 Other members add their own actual Week 13 work, exact login and direct proof. No proxy personal result is invented.
