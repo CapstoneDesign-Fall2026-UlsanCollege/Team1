@@ -20,7 +20,7 @@ I reviewed the project README, setup guide, architecture handoff and the canonic
 
 **Device:** iPhone  
 **Browser:** Google Chrome  
-**Test status:** Awaiting screenshots and final test details.
+**Test status:** Screenshots uploaded to this evidence folder. Device: iPhone. Browser: Google Chrome.
 
 | Test | Expected result | Actual result | Evidence |
 | --- | --- | --- | --- |
@@ -28,17 +28,55 @@ I reviewed the project README, setup guide, architecture handoff and the canonic
 | Use the in-app refresh action | The current page should remain in the current area and refresh correctly | Previously reported redirect issue has been resolved, as confirmed by the student; attach fresh proof | Add screenshot |
 | Refresh and check the current page | The user should not be unexpectedly sent to the homepage | Add observed result after testing | Add screenshot |
 
-### Screenshots to add
+### Uploaded screenshots
 
-- [ ] iPhone Chrome showing the page before refresh.
-- [ ] iPhone Chrome showing the result after refresh.
-- [ ] Any additional screen needed to demonstrate that the current page is retained.
+The following screenshots were uploaded to this evidence folder. They are linked below so the instructor can open them directly.
+
+#### Screenshot 1 — IMG_2090.png
+
+![IMG_2090](./IMG_2090.png)
+
+#### Screenshot 2 — IMG_2091.png
+
+![IMG_2091](./IMG_2091.png)
+
+#### Screenshot 3 — IMG_2092.png
+
+![IMG_2092](./IMG_2092.png)
+
+#### Screenshot 4 — IMG_2093.png
+
+![IMG_2093](./IMG_2093.png)
+
+#### Screenshot 5 — IMG_2094.png
+
+![IMG_2094](./IMG_2094.png)
+
+#### Screenshot 6 — IMG_2095.png
+
+![IMG_2095](./IMG_2095.png)
+
+#### Screenshot 7 — IMG_2096.png
+
+![IMG_2096](./IMG_2096.png)
+
+#### Screenshot 8 — IMG_2097.png
+
+![IMG_2097](./IMG_2097.png)
+
+#### Screenshot 9 — IMG_2098.png
+
+![IMG_2098](./IMG_2098.png)
+
+#### Screenshot 10 — IMG_2099.png
+
+![IMG_2099](./IMG_2099.png)
 
 ## 3. Previously reported issue
 
 **Issue #109 — Refresh action redirects to the homepage**
 
-The student confirms that the previously reported issue has been resolved. This is the student's confirmation; attach the mobile screenshots above to document the current iPhone/Chrome result.
+The student confirms that the previously reported issue has been resolved. The uploaded iPhone/Chrome screenshots above are attached as supporting visual evidence of the mobile checks.
 
 [Open Issue #109](https://github.com/CapstoneDesign-Fall2026-UlsanCollege/Team1/issues/109)
 
