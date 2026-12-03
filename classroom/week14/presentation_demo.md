@@ -281,9 +281,3 @@ Speaking assignments are separate from implementation ownership. Confirm persona
 > We are Team 1, and this is StudentHub.
 >
 > Thank you for your attention. Bishal will coordinate the questions, and each of us will explain our area.
-
-## Rehearsal notes
-
-- Read the script aloud during rehearsal. Give each slide one headline, a few supporting points and a relevant screenshot or diagram.
-- Confirm individual contribution wording before presenting.
-- Keep the strongest pauses at Bishal’s opening and Budha’s closing.
