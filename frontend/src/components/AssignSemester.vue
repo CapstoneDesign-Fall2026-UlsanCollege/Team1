@@ -31,5 +31,5 @@ async function submit(){if(busy.value||loading.value||loadError.value||!semester
   </section>
 </template>
 <style scoped>
-select{display:block;width:100%;padding:14px;margin-top:6px;border:1px solid #bacdc3;border-radius:8px;background:white;color:#263b32;font:inherit}.refresh{font-size:13px;margin:12px 0 20px;padding:10px 14px}
+select{display:block;width:100%;padding:14px;margin-top:6px;border:1px solid var(--ui-rule);border-radius:8px;background:white;color:var(--ui-ink);font:inherit}.refresh{font-size:13px;margin:12px 0 20px;padding:10px 14px}
 </style>

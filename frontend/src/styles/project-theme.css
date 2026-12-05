@@ -1,0 +1,108 @@
+/* Shared blue and slate palette; layout and role behaviour remain component-owned. */
+:root {
+  --brand-heading: #334155;
+  --brand-primary: #1d4ed8;
+  --brand-primary-hover: #1e40af;
+  --brand-canvas: #f8fafc;
+  --brand-soft: #f1f5f9;
+  --brand-muted: #475569;
+  --brand-border: #cbd5e1;
+  --brand-highlight: #eff6ff;
+}
+:root {
+  --ui-overlay: #0f172a70;
+  --ui-canvas: var(--brand-canvas);
+  --ui-soft: var(--brand-soft);
+  --ui-ink: var(--brand-heading);
+  --ui-muted: var(--brand-muted);
+  --ui-accent: var(--brand-primary);
+  --ui-accent-hover: var(--brand-primary-hover);
+  --ui-focus: var(--brand-primary);
+  --ui-rule: var(--brand-border);
+  --ui-legacy-729e85: var(--ui-focus);
+  --ui-legacy-9bbca6: var(--brand-border);
+  --ui-legacy-91a996: var(--brand-muted);
+  --ui-legacy-172f2e: var(--brand-heading);
+  --ui-legacy-223e32: var(--brand-heading);
+  --ui-legacy-234f3d: var(--brand-heading);
+  --ui-legacy-314f3d: var(--brand-heading);
+  --ui-legacy-36574a: var(--brand-heading);
+  --ui-legacy-42624b: var(--brand-heading);
+  --ui-legacy-487452: var(--brand-heading);
+  --ui-legacy-516b5e: var(--brand-heading);
+  --ui-legacy-126653: var(--brand-primary);
+  --ui-legacy-16735e: var(--brand-primary);
+  --ui-legacy-245e49: var(--brand-primary);
+  --ui-legacy-2e6041: var(--brand-primary);
+  --ui-legacy-31593b: var(--brand-primary);
+  --ui-legacy-32674f: var(--brand-primary);
+  --ui-legacy-33745b: var(--brand-primary);
+  --ui-legacy-376453: var(--brand-primary);
+  --ui-legacy-4a8660: var(--brand-primary);
+  --ui-legacy-536e5d: var(--brand-primary);
+  --ui-legacy-60736e: var(--brand-muted);
+  --ui-legacy-607869: var(--brand-muted);
+  --ui-legacy-61786a: var(--brand-muted);
+  --ui-legacy-64796c: var(--brand-muted);
+  --ui-legacy-677d70: var(--brand-muted);
+  --ui-legacy-6b7c75: var(--brand-muted);
+  --ui-legacy-6f8376: var(--brand-muted);
+  --ui-legacy-718075: var(--brand-muted);
+  --ui-legacy-718473: var(--brand-muted);
+  --ui-legacy-788b7b: var(--brand-muted);
+  --ui-legacy-7b8982: var(--brand-muted);
+  --ui-legacy-7d8b83: var(--brand-muted);
+  --ui-legacy-7e8f83: var(--brand-muted);
+  --ui-legacy-829084: var(--brand-muted);
+  --ui-legacy-849086: var(--brand-muted);
+  --ui-legacy-87988b: var(--brand-muted);
+  --ui-legacy-88978a: var(--brand-muted);
+  --ui-legacy-8b978e: var(--brand-muted);
+  --ui-legacy-8b998c: var(--brand-muted);
+  --ui-legacy-91a193: var(--brand-muted);
+  --ui-legacy-e0ebe5: var(--brand-soft);
+  --ui-legacy-e1e8df: var(--brand-soft);
+  --ui-legacy-e3ebe6: var(--brand-soft);
+  --ui-legacy-e4eee4: var(--brand-soft);
+  --ui-legacy-e4eee5: var(--brand-soft);
+  --ui-legacy-e5f0e8: var(--brand-soft);
+  --ui-legacy-eaf2ec: var(--brand-soft);
+  --ui-legacy-eaf3ed: var(--brand-soft);
+  --ui-legacy-edf1eb: var(--brand-soft);
+  --ui-legacy-edf1ed: var(--brand-soft);
+  --ui-legacy-edf4ee: var(--brand-soft);
+  --ui-legacy-eef4f0: var(--brand-soft);
+  --ui-legacy-eff5f0: var(--brand-soft);
+  --ui-legacy-f0f3ef: var(--brand-soft);
+  --ui-legacy-f0f5f0: var(--brand-soft);
+  --ui-legacy-f1f7f2: var(--brand-soft);
+  --ui-legacy-f2f6f3: var(--brand-soft);
+  --ui-legacy-f5f8f5: var(--brand-soft);
+  --ui-legacy-f5f9f6: var(--brand-soft);
+  --ui-legacy-f6f8f5: var(--brand-soft);
+  --ui-legacy-f6f9f7: var(--brand-soft);
+  --ui-legacy-b8c8dc: var(--brand-border);
+  --ui-legacy-bccfc5: var(--brand-border);
+  --ui-legacy-cadfd1: var(--brand-border);
+  --ui-legacy-cfe0d3: var(--brand-border);
+  --ui-legacy-d8e4dd: var(--brand-border);
+  --ui-legacy-d9e5d9: var(--brand-border);
+  --ui-legacy-d9e5dc: var(--brand-border);
+  --ui-legacy-dce5df: var(--brand-border);
+  --ui-legacy-dce6df: var(--brand-border);
+  --ui-legacy-dfe7dd: var(--brand-border);
+  --ui-legacy-dfe7df: var(--brand-border);
+  --ui-legacy-e1e9e4: var(--brand-border);
+  --ui-legacy-e6ece7: var(--brand-border);
+  --ui-legacy-edf1ee: var(--brand-border);
+}
+#app .admin-page-frame { color: var(--ui-ink); }
+#app .admin-workspace :is(h1,h2,h3) { color: var(--ui-ink); }
+#app .admin-workspace .task-card.primary { background: var(--brand-heading); border-color: var(--brand-heading); color: var(--ui-surface); }
+#app .admin-workspace .task-card.primary .task-copy :is(small,span,em) { color: var(--ui-surface); }
+#app .admin-workspace .task-card.primary .task-icon { background: var(--ui-surface); color: var(--brand-heading); }
+#app .admin-workspace .workspace-tabs { background: var(--ui-surface); }
+#app .admin-workspace .workspace-tabs button { background: var(--ui-surface); color: var(--brand-muted); }
+#app .admin-workspace .workspace-tabs button[aria-current=page] { background: var(--brand-primary); color: var(--ui-surface); }
+#app .admin-workspace .next-step-card { background: var(--brand-highlight); }
+#app .admin-workspace .stat-icon { background: var(--brand-soft); color: var(--brand-heading); }

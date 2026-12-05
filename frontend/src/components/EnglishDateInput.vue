@@ -87,26 +87,26 @@ async function moveFocus(event: KeyboardEvent, value: string) {
 <style>
 .english-date-field{display:flex;align-items:center;position:relative;min-width:0;width:100%}
 #app .english-date-field>input{width:100%;min-width:0;padding-right:48px;font-size:16px}
-#app .english-date-field>.english-date-open{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;min-width:40px;height:40px;min-height:40px;padding:8px;margin:0;background:transparent;color:#245e49;border:0}
-.english-calendar{width:min(368px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #cbdad1;border-radius:16px;padding:20px;background:#fff;color:#243e33;font-family:Inter,"Segoe UI",sans-serif;box-shadow:0 20px 70px #153c2a30}
+#app .english-date-field>.english-date-open{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:40px;min-width:40px;height:40px;min-height:40px;padding:8px;margin:0;background:transparent;color:var(--ui-accent);border:0}
+.english-calendar{width:min(368px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #cbdad1;border-radius:16px;padding:20px;background:#fff;color:var(--ui-ink);font-family:Inter,"Segoe UI",sans-serif;box-shadow:0 20px 70px #153c2a30}
 .english-calendar::backdrop{background:#153c2a70}
 .english-calendar .english-calendar-heading,.english-calendar .english-calendar-navigation,.english-calendar .english-calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .english-calendar .english-calendar-heading h2{margin:0;font-size:18px;letter-spacing:normal}
-.english-calendar button{width:auto;min-width:0;min-height:40px;margin:0;padding:8px;border:0;border-radius:8px;background:#eef4f0;color:#245e49;font:600 14px/1.3 Inter,"Segoe UI",sans-serif;cursor:pointer}
+.english-calendar button{width:auto;min-width:0;min-height:40px;margin:0;padding:8px;border:0;border-radius:8px;background:var(--ui-soft);color:var(--ui-accent);font:600 14px/1.3 Inter,"Segoe UI",sans-serif;cursor:pointer}
 .english-calendar button:disabled{opacity:.35;cursor:not-allowed}
-.english-calendar button:focus-visible,#app .english-date-open:focus-visible{outline:2px solid #21896f;outline-offset:2px}
+.english-calendar button:focus-visible,#app .english-date-open:focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
 .english-calendar .english-calendar-navigation{margin:18px 0 12px}
 .english-calendar .english-calendar-navigation button{width:40px;font-size:24px}
 .english-calendar .english-calendar-jump{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:14px}
 .english-calendar .english-calendar-jump label{display:block;margin:0;font-size:12px;font-weight:600}
-.english-calendar .english-calendar-jump input,.english-calendar .english-calendar-jump select{width:100%;max-width:100%;min-width:0;height:40px;padding:6px;margin:4px 0 0;border:1px solid #bccfc5;border-radius:8px;font:16px Inter,"Segoe UI",sans-serif;background:#fff;color:#243e33}
-.english-calendar .english-calendar-jump :is(input,select):focus-visible{outline:2px solid #21896f;outline-offset:2px}
+.english-calendar .english-calendar-jump input,.english-calendar .english-calendar-jump select{width:100%;max-width:100%;min-width:0;height:40px;padding:6px;margin:4px 0 0;border:1px solid var(--ui-rule);border-radius:8px;font:16px Inter,"Segoe UI",sans-serif;background:#fff;color:var(--ui-ink)}
+.english-calendar .english-calendar-jump :is(input,select):focus-visible{outline:2px solid var(--ui-focus);outline-offset:2px}
 .english-calendar .english-calendar-weekdays,.english-calendar .english-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
-.english-calendar .english-calendar-weekdays{font-size:12px;color:#60736e;margin-bottom:6px}
+.english-calendar .english-calendar-weekdays{font-size:12px;color:var(--ui-muted);margin-bottom:6px}
 .english-calendar .english-calendar-days button{padding:4px;min-height:40px;background:transparent}
 .english-calendar .english-calendar-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.english-calendar button[aria-pressed=true]{background:#245e49;color:white}
-.english-calendar button[aria-current=date]{box-shadow:inset 0 0 0 1px #245e49}
+.english-calendar button[aria-pressed=true]{background:var(--ui-accent);color:white}
+.english-calendar button[aria-current=date]{box-shadow:inset 0 0 0 1px var(--ui-accent)}
 .english-calendar button:hover:not(:disabled):not([aria-pressed=true]){background:#e0ebe5}
-.english-calendar .english-calendar-footer{margin-top:16px;padding-top:12px;border-top:1px solid #dce5df;font-size:11px;color:#60736e}
+.english-calendar .english-calendar-footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--ui-rule);font-size:11px;color:var(--ui-muted)}
 </style>
