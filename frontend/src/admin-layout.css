@@ -117,3 +117,11 @@
     padding-inline: clamp(24px, 2.5vw, 64px);
   }
 }
+
+
+
+/* Student filters own their label/control geometry, including the calendar wrapper. */
+#app .student-manager .grade-filters > label { display: grid; grid-template-rows: 20px 44px; gap: 8px; margin: 0; line-height: 20px; align-content: start; }
+#app .student-manager .grade-filters > label > select,
+#app .student-manager .grade-filters .english-date-field,
+#app .student-manager .grade-filters .english-date-field > input { margin: 0; width: 100%; min-width: 0; height: 44px; min-height: 44px; box-sizing: border-box; }
