@@ -6,19 +6,31 @@ These scripts are written for the recorded StudentHub walkthroughs. The recordin
 
 ## Video recordings
 
-- [Admin guide video](https://drive.google.com/file/d/1NFCz-ZW97RvuynmXl3Z1b-o0PPRwlwAs/view?usp=drivesdk)
-- [Teacher guide video](https://drive.google.com/file/d/16FNOHjK8-DHzkydietjPZa6VP5GG93R7/view?usp=drivesdk)
-- [Drive folder containing both recordings](https://drive.google.com/drive/folders/1Gcs-aYvi9UiI9x7-w7GPtLGrEZf061mz?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto)
+The guides are now published on YouTube. Each playlist is public and ordered from the first step to the last.
+
+### Admin Guide — 8 short videos
+
+- [Open the Admin Guide playlist](https://www.youtube.com/playlist?list=PLTDW16iZfTXY)
+1. [Set Up a School, Academic Year and Classes](https://www.youtube.com/watch?v=LT_B9cgly4U)
+2. [Create Floors and Assign Classrooms](https://www.youtube.com/watch?v=nPuDEWTDkWI)
+3. [Add Subjects to the Grade Library](https://www.youtube.com/watch?v=7BRVwNNOyu8)
+4. [Create a Teacher Account and Assign a Subject](https://www.youtube.com/watch?v=A1Gw9xgidZM)
+5. [Create and Enroll a Student](https://www.youtube.com/watch?v=TEi3UrKx9tU)
+6. [Add Subjects and Teachers to the Class Timetable](https://www.youtube.com/watch?v=fSkgtv28oRw)
+7. [Publish and Edit a School Notice](https://www.youtube.com/watch?v=vN-PPYXL0FY)
+8. [Filter and Review the Activity Log](https://www.youtube.com/watch?v=esieS_VMrRM)
+
+### Teacher Guide — 4 short videos
+
+- [Open the Teacher Guide playlist](https://www.youtube.com/playlist?list=PLRVpWv0ZWj_U)
+1. [Check Your Schedule and Class Students](https://www.youtube.com/watch?v=RUn0sEvzIjU)
+2. [Assign Homework and Track Completion](https://www.youtube.com/watch?v=7xFoxRA2YBc)
+3. [View and Filter the Homeroom Attendance Register](https://www.youtube.com/watch?v=B4TcxN0qX0U)
+4. [Check the Canteen Menu](https://www.youtube.com/watch?v=26UrbSzq6OQ)
 
 ## Recommended YouTube parts
 
-The Admin recording is about 17 minutes 49 seconds. Split it into three parts:
-
-1. **Admin Part 1 — School setup and overview**: 0:00–about 6:00
-2. **Admin Part 2 — Accounts, subjects and teachers**: about 6:00–12:00
-3. **Admin Part 3 — Timetable, notices and activity log**: about 12:00–17:49
-
-The Teacher recording is about 6 minutes 40 seconds. It can be uploaded as one short video, or split into two parts at the class-work section.
+The published guides have been split into short videos so users can quickly find the task they need. Use the Admin or Teacher playlist above to watch the videos in the correct order.
 
 ## Admin Part 1 — School setup and overview
 
@@ -130,15 +142,8 @@ The Teacher recording is about 6 minutes 40 seconds. It can be uploaded as one s
 
 ## YouTube upload plan
 
-Use the three Admin parts and one Teacher video as separate uploads. Use titles such as:
-
-- StudentHub Admin Guide Part 1 - School Setup
-- StudentHub Admin Guide Part 2 - Accounts and Subjects
-- StudentHub Admin Guide Part 3 - Timetable and Notices
-- StudentHub Teacher Guide - Classes, Homework and Attendance
-
-Use **Unlisted** visibility if the videos are only for the professor and course reviewers. Do not display passwords or real student information.
+The videos are published publicly as 8 Admin Guide videos and 4 Teacher Guide videos. The playlist links above provide the recommended viewing order.
 
 ## Access note
 
-The current recordings are stored in Google Drive. If a viewer cannot open a recording, the Drive owner should share the relevant file or folder with the viewer's Google account. After YouTube uploads are complete, replace the Drive links above with the final YouTube links.
+The previous Google Drive recording links have been replaced with the public YouTube playlists and individual video links above.
