@@ -18,7 +18,7 @@ onBeforeUnmount(close)
 
 <template>
   <div class="workspace-menu-bar" :class="{'is-compact':compact}">
-    <button type="button" class="workspace-menu-trigger" :aria-label="'Open '+label.toLowerCase()" aria-haspopup="dialog" :aria-expanded="expanded" :aria-controls="menuId" :disabled="disabled" @click="show"><StudentIcon name="menu"/><span>Menu</span></button>
+    <button type="button" class="workspace-menu-trigger" :aria-label="'Open '+label.toLowerCase()" aria-haspopup="dialog" :aria-expanded="expanded" :aria-controls="menuId" :disabled="disabled" @click="show"><StudentIcon name="menu"/></button>
     <span class="workspace-menu-current">{{currentItem?.label}}</span>
   </div>
   <Teleport to="body">
@@ -33,7 +33,7 @@ onBeforeUnmount(close)
 <style scoped>
 /* Shared role drawer: component-owned geometry with the project palette. */
 .workspace-menu-bar{display:flex;align-items:center;gap:16px;margin:var(--workspace-nav-margin,16px 0 20px);min-width:0}
-.workspace-menu-bar>.workspace-menu-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-height:44px;margin:0;padding:10px 14px;border:1px solid var(--ui-rule);border-radius:var(--ui-radius);background:var(--ui-surface);color:var(--ui-accent);font-family:var(--ui-font);font-size:14px;line-height:1.4;font-weight:600}
+.workspace-menu-bar>.workspace-menu-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;min-height:44px;margin:0;padding:11px;border:1px solid var(--ui-rule);border-radius:var(--ui-radius);background:var(--ui-surface);color:var(--ui-accent);font-family:var(--ui-font);font-size:14px;line-height:1.4;font-weight:600}
 .workspace-menu-trigger svg{width:20px;height:20px;flex-shrink:0}
 .workspace-menu-current{color:var(--ui-ink);font-size:14px;font-weight:600;overflow-wrap:anywhere;min-width:0}
 .workspace-menu-bar.is-compact{margin:0;flex-shrink:0}.is-compact .workspace-menu-current{display:none}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import WorkspaceNav from './components/WorkspaceNav.vue'
 import WorkspaceMenu from './components/WorkspaceMenu.vue'
 import { apiFetch } from './api'
 import {dismissAfterFourSeconds} from './temporary-message'
@@ -167,6 +168,7 @@ onMounted(async () => {
       <div class="workspace-heading"><div><p class="workspace-context">Administration<span v-if="schoolName" class="school-label"> / {{ schoolName }}</span></p><h1>{{ sectionTitle }}</h1><p class="workspace-subtitle">{{ adminSection === 'dashboard' ? 'Less searching. More time for your school.' : 'Keep school information organised and easy to find.' }}</p></div><div class="workspace-account"><span class="admin-avatar" aria-hidden="true">AD</span><div><strong>{{ user.login_id }}</strong><span>Administrator</span></div><WorkspaceMenu compact :logout-disabled="busy || creatingStudent || editingStudent || savingStaff || savingSchool" @logout="logout" :items="adminSections.map(section=>({id:section.id,label:section.title,icon:section.icon,badge:section.id==='requests'?resetCount:0}))" :current="adminSection" label="Admin navigation" :disabled="savingSchool" @select="goSection" /></div></div>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <template v-if="user.role === 'admin'">
+        <WorkspaceNav :items="adminSections.map(section=>({id:section.id,label:section.title,icon:section.icon,badge:section.id==='requests'?resetCount:0}))" :current="adminSection" label="Admin navigation" :disabled="savingSchool" @select="goSection" />
 
         <SchoolDashboard :active="adminSection==='dashboard'" v-show="adminSection === 'dashboard'" :revision="dashboardRevision" @open="goSection" @mode="schoolMode = $event" @school="schoolName = $event" />
         <SchoolTransfer v-if="adminSection === 'transfer'" @saving="savingSchool = $event" />
