@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import WorkspaceNav from './WorkspaceNav.vue'
+import WorkspaceMenu from './WorkspaceMenu.vue'
 import TeacherToday from './TeacherToday.vue'
 import {homeworkMatches} from '../teacher-workflow'
 import HomeworkRegister from './HomeworkRegister.vue'
@@ -84,9 +84,9 @@ async function saveHomework(){
 function edit(h:any){if(!discardDraft())return;Object.assign(form,{id:h.id,version:h.version,assignment:h.class_id+':'+h.offering_id,title:h.title,instructions:h.instructions,due_on:h.due_on,is_active:Boolean(h.is_active)});formBaseline.value=JSON.stringify(form);revealHomework()}
 onMounted(()=>{window.addEventListener('beforeunload',protectDraft);void load()})
 </script>
-<template><div class="teacher-shell" data-workspace="teacher"><header><a class="brand" href="/">S<span>StudentHub</span></a><button class="secondary" :disabled="busy||saving||attendanceBusy||noticeBusy" @click="logout">Log out</button></header><main>
+<template><div class="teacher-shell" data-workspace="teacher"><header><a class="brand" href="/">S<span>StudentHub</span></a><WorkspaceMenu compact :logout-disabled="busy||saving||attendanceBusy||noticeBusy" @logout="logout" class="teacher-navigation" :items="[{id:'today',label:'Today'},{id:'schedule',label:'My schedule'},{id:'students',label:'Class students'},{id:'homework',label:'Homework & notices'},{id:'register',label:'Homework register'},{id:'attendance',label:'Homeroom attendance'},{id:'canteen',label:'Canteen'}]" :current="page" label="Teacher navigation" :disabled="saving||loading||attendanceBusy||noticeBusy" @select="open" /></header><main>
 <div class="welcome"><div><p class="workspace-context">Teacher workspace / {{data?.school?.name||'Your school'}}</p><h1>{{data?.teacher?.name||loginId}}</h1><p>{{data?.teacher?.staff_code}}, Your lessons, classes and daily tasks.</p></div><button class="secondary" :disabled="loading||saving||attendanceBusy||noticeBusy" @click="load">Refresh workspace</button></div>
-<WorkspaceNav class="teacher-navigation" layout="balanced" :items="[{id:'today',label:'Today'},{id:'schedule',label:'My schedule'},{id:'students',label:'Class students'},{id:'homework',label:'Homework & notices'},{id:'register',label:'Homework register'},{id:'attendance',label:'Homeroom attendance'},{id:'canteen',label:'Canteen'}]" :current="page" label="Teacher navigation" :disabled="saving||loading||attendanceBusy||noticeBusy" @select="open" />
+
 <div v-if="error||$props.error" class="workspace-retry" role="alert"><p class="error">{{error||$props.error}}</p><button type="button" :disabled="loading||saving||attendanceBusy||noticeBusy" @click="data?loadPage():load()">Try again</button></div><p v-if="message" class="success" role="status">{{message}}</p><p v-if="loading" role="status">Loading your workspace…</p>
 <template v-if="data&&!loading">
 <div class="facts"><span>{{classes.length}} assigned class(es)</span><span>Homeroom: {{data.homerooms.length?data.homerooms.map(label).join(', '):'Not assigned'}}</span><span>Nepal time</span></div>

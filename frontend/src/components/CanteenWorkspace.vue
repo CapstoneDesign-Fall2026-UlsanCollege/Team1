@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import WorkspaceNav from './WorkspaceNav.vue'
+import WorkspaceMenu from './WorkspaceMenu.vue'
 import {computed,onMounted,onUnmounted,ref} from 'vue'
-import StudentIcon from './StudentIcon.vue'
 import DailyMenu from './DailyMenu.vue'
 import CanteenDetails from './CanteenDetails.vue'
 defineProps<{loginId:string;busy:boolean;error:string}>()
@@ -15,8 +14,8 @@ onUnmounted(()=>window.removeEventListener('beforeunload',beforeLeave))
 </script>
 <template>
 <header><a class="brand" href="/">S<span>StudentHub</span></a><span class="tag">School canteen</span></header>
-<main class="canteen-workspace" data-workspace="canteen"><section class="canteen-shell"><div class="workspace-top"><div><p class="workspace-context">Canteen workspace</p><h1>Canteen dashboard</h1><p class="intro">Manage meals for the school week.</p></div><div class="account"><span>{{loginId}}</span><button type="button" class="secondary logout" :disabled="busy||saving" @click="logout"><StudentIcon name="logout"/>Log out</button></div></div>
-<p v-if="error" class="error" role="alert">{{error}}</p><p v-if="dirty" class="workspace-inline-warning" role="status">Unsaved changes in {{menuDirty?'Daily menu':'Hours & location'}}{{menuDirty&&detailsDirty?' and Hours & location':''}}. Save before leaving.</p><div class="workspace-layout"><WorkspaceNav :items="[{id:'menu',label:'Daily menu'},{id:'details',label:'Hours & location'}]" :current="section" label="Canteen navigation" :disabled="saving" @select="section=$event" /><div class="workspace-content"><DailyMenu v-show="section==='menu'" manage @dirty="menuDirty=$event" @busy="saving=$event"/><CanteenDetails v-show="section==='details'" manage @dirty="detailsDirty=$event" @busy="saving=$event"/></div></div></section></main><footer>StudentHub · School canteen · Nepal time</footer>
+<main class="canteen-workspace" data-workspace="canteen"><section class="canteen-shell"><div class="workspace-top"><div><p class="workspace-context">Canteen workspace</p><h1>Canteen dashboard</h1><p class="intro">Manage meals for the school week.</p></div><div class="account"><span>{{loginId}}</span><WorkspaceMenu compact :logout-disabled="busy||saving" @logout="logout" :items="[{id:'menu',label:'Daily menu'},{id:'details',label:'Hours & location'}]" :current="section" label="Canteen navigation" :disabled="saving" @select="section=$event" /></div></div>
+<p v-if="error" class="error" role="alert">{{error}}</p><p v-if="dirty" class="workspace-inline-warning" role="status">Unsaved changes in {{menuDirty?'Daily menu':'Hours & location'}}{{menuDirty&&detailsDirty?' and Hours & location':''}}. Save before leaving.</p><div class="workspace-layout"><div class="workspace-content"><DailyMenu v-show="section==='menu'" manage @dirty="menuDirty=$event" @busy="saving=$event"/><CanteenDetails v-show="section==='details'" manage @dirty="detailsDirty=$event" @busy="saving=$event"/></div></div></section></main><footer>StudentHub · School canteen · Nepal time</footer>
 </template>
 <style scoped>
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full · nav: shared role navigation · states: loading empty error full · v2.0.0 */
