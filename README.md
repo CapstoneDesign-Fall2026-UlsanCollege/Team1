@@ -6,8 +6,8 @@ A connected school workspace for Nepal middle and high schools. Administrators o
 
 
 Using Video Guidance:
-[admin](https://drive.google.com/file/d/1NFCz-ZW97RvuynmXl3Z1b-o0PPRwlwAs/view?usp=drive_link)
-[teacher](https://drive.google.com/file/d/16FNOHjK8-DHzkydietjPZa6VP5GG93R7/view?usp=drive_link)
+[admin](https://www.youtube.com/playlist?list=PLTDW16iZfTXY)
+[teacher](https://www.youtube.com/playlist?list=PLRVpWv0ZWj_U)
 [student](https://www.youtube.com/playlist?list=PLQzc5Dm5DMBw)
 [parent](https://www.youtube.com/playlist?list=PLZkYMY8SuXco)
 
