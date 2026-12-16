@@ -46,7 +46,8 @@ export const schoolSchema = [
     name VARCHAR(150) NOT NULL, is_active TINYINT NOT NULL DEFAULT 1, email VARCHAR(254) NULL
   ) ENGINE=InnoDB`,
   `CREATE TABLE IF NOT EXISTS school_teacher_subjects (
-    teacher_id INT UNSIGNED PRIMARY KEY, course_id INT UNSIGNED NOT NULL,
+    teacher_id INT UNSIGNED NOT NULL, course_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY(teacher_id,course_id),
     FOREIGN KEY(teacher_id) REFERENCES school_teachers(id), FOREIGN KEY(course_id) REFERENCES courses(id)
   ) ENGINE=InnoDB`,
   `CREATE TABLE IF NOT EXISTS school_grade_subjects (
@@ -80,6 +81,8 @@ export const schoolSchema = [
 ];
 export async function ensureSchoolSchema(pool: Pool) {
   for (const sql of schoolSchema) await pool.query(sql);
+  const [subjectKey]:any=await pool.query("SHOW INDEX FROM school_teacher_subjects WHERE Key_name='PRIMARY'");
+  if(subjectKey.length===1)await pool.query('ALTER TABLE school_teacher_subjects DROP PRIMARY KEY, ADD PRIMARY KEY(teacher_id,course_id)');
   const [teacherEmail]:any=await pool.query("SHOW COLUMNS FROM school_teachers LIKE 'email'");
   if(!teacherEmail.length)await pool.query('ALTER TABLE school_teachers ADD COLUMN email VARCHAR(254) NULL');
   await pool.query(`CREATE TABLE IF NOT EXISTS school_student_cards (

@@ -118,6 +118,25 @@ test('isolated MySQL school structure, mapping and student scope',{skip:process.
       await mutate('/admin/school/years/'+yearId,'PUT',{name:'2026–27 reviewed',start_date:'2026-03-01',end_date:'2027-02-28'});
       await mutate('/admin/school/profile','PUT',{name:'Fictional School',level:'high',confirm_school_mode:true},409);
     });
+    await t.test('school subject library supports atomic many-to-many teacher batches and preserves migration data',async()=>{
+      const a=(await mutate('/admin/school/catalog','POST',{course_code:'BULK-A',course_name:'Bulk Alpha'},201)).id;
+      const b=(await mutate('/admin/school/catalog','POST',{course_code:'BULK-B',course_name:'Bulk Beta'},201)).id;
+      await mutate('/admin/school/catalog','POST',{course_code:'BULK-A',course_name:'Duplicate'},409);
+      const t1=(await mutate('/admin/school/teachers','POST',{staff_code:'BULK-T1',name:'Bulk Teacher One',course_id:a},201)).id;
+      const t2=(await mutate('/admin/school/teachers','POST',{staff_code:'BULK-T2',name:'Bulk Teacher Two'},201)).id;
+      await sql('ALTER TABLE school_teacher_subjects DROP PRIMARY KEY, ADD PRIMARY KEY(teacher_id)');
+      await ensureSchoolSchema(pool);await ensureSchoolSchema(pool);
+      assert.equal((await sql('SELECT course_id FROM school_teacher_subjects WHERE teacher_id=?',[t1]))[0].course_id,a);
+      let result=await mutate('/admin/school/teacher-subjects/batch','POST',{teacher_ids:[t1,t2,t1],course_ids:[a,b,b],action:'add'});assert.equal(result.changed,3);
+      result=await mutate('/admin/school/teacher-subjects/batch','POST',{teacher_ids:[t1,t2],course_ids:[a,b],action:'add'});assert.equal(result.changed,0);
+      const directory=await data('/admin/school/teacher-directory?year_id='+yearId);assert.equal(directory.teachers.filter(t=>t.id===t1).length,1);assert.equal(directory.teachers.find(t=>t.id===t1).teaching_subjects.length,2);
+      await mutate('/admin/school/teacher-subjects/batch','POST',{teacher_ids:[t1,t2],course_ids:[a,999999],action:'remove'},400);assert.equal((await sql('SELECT * FROM school_teacher_subjects WHERE teacher_id IN (?,?)',[t1,t2])).length,4);
+      for(const body of [{teacher_ids:[],course_ids:[a],action:'add'},{teacher_ids:[t1],course_ids:['1'],action:'add'},{teacher_ids:[t1],course_ids:[a],action:'replace'}])await mutate('/admin/school/teacher-subjects/batch','POST',body,400);
+      assert.equal((await request('/admin/school/teacher-subjects/batch','POST',{teacher_ids:[t1],course_ids:[a],action:'remove'},'alice')).status,403);
+      await mutate('/admin/school/teachers/'+t1,'PUT',{name:'Bulk Teacher One',staff_code:'BULK-T1',course_ids:[a,b]});assert.equal((await sql('SELECT * FROM school_teacher_subjects WHERE teacher_id=?',[t1])).length,2);
+      result=await mutate('/admin/school/teacher-subjects/batch','POST',{teacher_ids:[t1,t2],course_ids:[a],action:'remove'});assert.equal(result.changed,2);assert.equal((await sql('SELECT * FROM school_teacher_subjects WHERE teacher_id=?',[t1]))[0].course_id,b);
+      await sql('DELETE FROM school_teacher_subjects WHERE teacher_id IN (?,?)',[t1,t2]);await sql('DELETE FROM school_teachers WHERE id IN (?,?)',[t1,t2]);await sql('DELETE FROM courses WHERE id IN (?,?)',[a,b]);
+    });
     await t.test('same class label works across grades and years, not within the same grade/year',async()=>{
       const body={year_id:yearId,grade_label:'1',name:'A',is_active:true};
       classA=(await mutate('/admin/school/classes','POST',body,201)).id;

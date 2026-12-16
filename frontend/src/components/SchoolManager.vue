@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SchoolSubjects from './SchoolSubjects.vue'
 import BulkClasses from './BulkClasses.vue'
 import AcademicRollover from './AcademicRollover.vue'
 import EnglishDateInput from './EnglishDateInput.vue'
@@ -229,7 +230,7 @@ async function findStudents() {
 
 watch(tab,value=>{if(value!=='structure')emit('panel',value)})
 watch(() => props.setupOnly, value => { tab.value=value?'structure':props.selectedTab??'class' })
-watch(() => props.selectedTab, value => { if (value && ['class','roster','teachers','classrooms','structure', 'members', 'subjects'].includes(value)) tab.value = value })
+watch(() => props.selectedTab, value => { if (value && ['class','roster','teachers','classrooms','structure', 'members', 'subjects','catalog'].includes(value)) tab.value = value })
 
 onMounted(load)
 
@@ -265,9 +266,10 @@ onMounted(load)
 
         <p v-if="tab === 'structure'&&(!guidedSetup||setupStage===4)" class="muted">A homeroom class is a student group within an academic year.</p>
 
-        <fieldset v-if="!guidedSetup" class="filters" :disabled="busy"><label>Academic year<select v-model="yearId" @change="resetSelection"><option :value="0">Choose a year</option><option v-for="y in state.years" :key="y.id" :value="y.id">{{ y.name }}</option></select></label><label v-if="!setupOnly">Homeroom class<select v-model="classId" @change="Object.assign(meeting, { id: 0, course_offering_id: 0 })"><option :value="0">Choose a class</option><option v-for="c in classes" :key="c.id" :value="c.id">{{ className(c) }}{{ c.is_active ? '' : ' · Inactive' }}</option></select></label></fieldset>
+        <fieldset v-if="!guidedSetup&&tab!=='catalog'" class="filters" :disabled="busy"><label>Academic year<select v-model="yearId" @change="resetSelection"><option :value="0">Choose a year</option><option v-for="y in state.years" :key="y.id" :value="y.id">{{ y.name }}</option></select></label><label v-if="!setupOnly">Homeroom class<select v-model="classId" @change="Object.assign(meeting, { id: 0, course_offering_id: 0 })"><option :value="0">Choose a class</option><option v-for="c in classes" :key="c.id" :value="c.id">{{ className(c) }}{{ c.is_active ? '' : ' · Inactive' }}</option></select></label></fieldset>
 
-        <nav v-if="!setupOnly&&!guidedSetup" class="tabs" aria-label="Class workspace"><button v-for="item in [{id:'class',name:'Overview'},{id:'roster',name:'Students'},{id:'subjects',name:'Subjects & timetable'},{id:'teachers',name:'Teachers'},{id:'classrooms',name:'Rooms'}]" :key="item.id" type="button" :class="{secondary:tab!==item.id}" :aria-current="tab===item.id?'page':undefined" :disabled="busy" @click="tab=item.id">{{item.name}}</button></nav>
+        <nav v-if="!setupOnly&&!guidedSetup" class="tabs" aria-label="Class workspace"><button v-for="item in [{id:'class',name:'Overview'},{id:'roster',name:'Students'},{id:'catalog',name:'Subjects'},{id:'subjects',name:'Subjects & timetable'},{id:'teachers',name:'Teachers'},{id:'classrooms',name:'Rooms'}]" :key="item.id" type="button" :class="{secondary:tab!==item.id}" :aria-current="tab===item.id?'page':undefined" :disabled="busy" @click="tab=item.id">{{item.name}}</button></nav>
+        <SchoolSubjects v-if="tab==='catalog'" :state="state" :busy="busy" :save="save" />
         <details v-if="tab==='class'&&!guidedSetup" class="class-browser"><summary>Browse classes ({{classes.length}})</summary><div class="class-switcher"><button v-for="c in classes" :key="c.id" type="button" class="secondary" :aria-pressed="classId===c.id" @click="classId=c.id">Grade {{c.grade_label}}<template v-if="c.name"> · Class {{c.name}}</template><small>{{roomLabel(c)}}</small></button></div></details>
         <ClassDetails v-if="['class','roster','teachers','classrooms'].includes(tab)&&selectedClass" :state="state" :class-id="classId" :view="tab" @open="tab=$event" @create="emit('create',$event)" @rooms="emit('rooms',$event)" />
         <p v-if="['class','roster','teachers','classrooms'].includes(tab)&&!selectedClass" class="muted">Create or choose a class to open its workspace.</p>
