@@ -7,11 +7,11 @@ const props=defineProps<{student:{id:number;login_id:string;full_name:string}}>(
 const emit=defineEmits<{state:[value:{enabled:boolean;valid:boolean;payload:any}]}>()
 const open=ref(false),loading=ref(false),error=ref(''),data=ref<any>(null),membership=ref(0),admittedOn=ref(''),number=ref('')
 const selected=computed(()=>data.value?.memberships.find((m:any)=>m.id===membership.value))
-const prefix=computed(()=>studentIdPrefix(admittedOn.value,selected.value?.grade_label??'',selected.value?.class_name??''))
+const prefix=computed(()=>selected.value?studentIdPrefix(admittedOn.value,selected.value.grade_label,selected.value.class_name):'')
 const newId=computed(()=>schoolStudentId(prefix.value,number.value))
 async function load(){
  loading.value=true;error.value=''
- try{data.value=await scheduleApi('admin/school/students/'+props.student.id+'/login-id');membership.value=data.value.memberships[0]?.id??0;admittedOn.value=data.value.memberships[0]?.starts_on??'';number.value=/^\d{7,8}$/.test(data.value.student.login_id)?data.value.student.login_id.slice(-3):''}
+ try{data.value=await scheduleApi('admin/school/students/'+props.student.id+'/login-id');membership.value=data.value.memberships[0]?.id??0;admittedOn.value=data.value.memberships[0]?.starts_on??'';number.value=/^\d{7,9}$/.test(data.value.student.login_id)?data.value.student.login_id.slice(-3):''}
  catch(e){error.value=e instanceof Error?e.message:'Unable to load student identity.'}finally{loading.value=false}
 }
 watch(()=>props.student.id,()=>{open.value=false;data.value=null;error.value=''})

@@ -17,10 +17,11 @@ import {ensureSchoolSchema} from '../dist/school-schema.js';
 import {bookingDatesMeet} from '../dist/school-rooms.js';
 import {schoolDate,schoolDates,schoolId,schoolText} from '../dist/school-planning.js';
 
-test('structured student identity validates admission details and pads the eight-digit login',()=>{
+test('structured student identity validates admission details and pads the student sequence',()=>{
  assert.equal(structuredStudentLogin('2026-04-15','6','A','61'),'26061061');
+ for(const [section,digit] of [['','0'],['  ','0'],['B','2'],['J','10'],['Z','26']])assert.equal(structuredStudentLogin('2026-12-17','2',section,'61'),'2602'+digit+'061');
  assert.equal(structuredStudentLogin('2024-04-15','12','i','999'),'24129999');
- for(const args of [['2026-02-30','6','A','1'],['2026-04-15','0','A','1'],['2026-04-15','13','A','1'],['2026-04-15','6','J','1'],['2026-04-15','6','A','000'],['2026-04-15','6','A','1000']])assert.throws(()=>structuredStudentLogin(...args));
+ for(const args of [['2026-02-30','6','A','1'],['2026-04-15','0','A','1'],['2026-04-15','13','A','1'],['2026-04-15','6','AA','1'],['2026-04-15','6','A','000'],['2026-04-15','6','A','1000']])assert.throws(()=>structuredStudentLogin(...args));
 });
 
 test('monthly attendance retains raw marks and converts each three late marks into one absence',()=>{

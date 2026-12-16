@@ -10,7 +10,7 @@ const context=ref<any>(null),schoolYear=ref(0),grade=ref(''),classId=ref(0),star
 const roomData=ref<any>(null),roomError=ref('')
 const selectedClass=computed(()=>classChoices.value.find((c:any)=>c.id===classId.value))
 const studentNumber=ref('')
-const idPrefix=computed(()=>studentIdPrefix(startsOn.value,grade.value,selectedClass.value?.name??''))
+const idPrefix=computed(()=>selectedClass.value?studentIdPrefix(startsOn.value,grade.value,selectedClass.value.name):'')
 const studentLoginId=computed(()=>schoolMode.value?schoolStudentId(idPrefix.value,studentNumber.value):form.login_id)
 const classroom=computed(()=>roomData.value?.assignments.find((a:any)=>a.class_id===classId.value&&a.year_id===schoolYear.value)?.room_number)
 const homeroom=computed(()=>{
@@ -98,7 +98,7 @@ async function submit(event:SubmitEvent) {
     return
   }
   if(schoolMode.value&&(!classId.value||!startsOn.value)){error.value='Choose a class and enrollment date.';return}
-  if(schoolMode.value&&!studentLoginId.value){error.value='Choose a grade (1–12), section (A–I), valid enrollment date and student number (001–999).';return}
+  if(schoolMode.value&&!studentLoginId.value){error.value='Choose a grade (1–12), section (blank or A–Z), valid enrollment date and student number (001–999).';return}
   saving.value = true; emit('saving', true)
   try {
     const response = await apiFetch(schoolMode.value?'/api/admin/school/students':'/api/admin/students', {
@@ -110,7 +110,7 @@ async function submit(event:SubmitEvent) {
     if (response.status === 401) { emit('expired'); return }
     if (!response.ok) throw new Error(data.message || 'Could not create student.')
     success.value = `Created ${data.student.full_name} (${data.student.login_id}). They can now log in with the password you assigned.`
-    if(schoolMode.value){const cl=classChoices.value.find((c:any)=>c.id===classId.value);success.value+=` Enrolled in Grade ${grade.value} · Class ${cl?.name} from ${startsOn.value}.`}
+    if(schoolMode.value){const cl=classChoices.value.find((c:any)=>c.id===classId.value);success.value+=` Enrolled in Grade ${grade.value} ${cl?.name?"· Class "+cl.name:"· No section"} from ${startsOn.value}.`}
     const term = semesters.value.find(t => t.id === form.semester_id)
     if (term) success.value += ` Assigned to ${term.name} ${term.academic_year}.`
     Object.assign(form, emptyForm())
@@ -148,7 +148,7 @@ async function submit(event:SubmitEvent) {
           <template v-if="!schoolMode"><div><label for="student-university">University *</label><input id="student-university" v-model="form.university" required maxlength="150" autocomplete="off"></div>
           <div><label for="student-major">Major *</label><input id="student-major" v-model="form.major" required maxlength="150"></div>
           <div><label for="student-year">Year of study *</label><input id="student-year" v-model.number="form.year_of_study" type="number" required min="1" max="255" step="1"></div>
-          </template><template v-if="schoolMode"><div><label>School<input :value="context.profile.name" disabled></label></div><div><label>Academic year *<select v-model="schoolYear" required @change="chooseYear"><option :value="0" disabled>Choose a year</option><option v-for="y in context.years" :key="y.id" :value="y.id">{{y.name}}</option></select></label></div><div><label>Grade *<select v-model="grade" required @change="classId=0"><option value="" disabled>Choose a grade</option><option v-for="g in grades" :key="g" :value="g">Grade {{g}}</option></select></label></div><div><label>Class *<select v-model="classId" required><option :value="0" disabled>Choose a class</option><option v-for="cl in classChoices" :key="cl.id" :value="cl.id">Class {{cl.name}}</option></select></label></div><div><label>Enrollment date *<EnglishDateInput v-model="startsOn" type="date" required :min="enrollmentYear?.start_date" :max="enrollmentYear?.end_date" /></label></div><div v-if="selectedClass" class="class-preview full-width" aria-live="polite"><div><span>Classroom</span><strong>{{roomError||(classroom?'Room '+classroom:roomData?'Not assigned':'Loading…')}}</strong><button v-if="roomError" type="button" class="secondary" @click="loadRooms">Retry room information</button></div><div><span>Homeroom teacher</span><strong>{{homeroom}}</strong><small>Sunday’s 10 AM teacher · term active on enrollment date</small></div></div><p class="muted full-width">The account and class enrollment save together. Subjects follow this class’s saved timetable from the enrollment date.</p><p v-if="!activeClasses.length" class="muted full-width">Create an active class in Year & class setup before enrolling a student.</p></template>
+          </template><template v-if="schoolMode"><div><label>School<input :value="context.profile.name" disabled></label></div><div><label>Academic year *<select v-model="schoolYear" required @change="chooseYear"><option :value="0" disabled>Choose a year</option><option v-for="y in context.years" :key="y.id" :value="y.id">{{y.name}}</option></select></label></div><div><label>Grade *<select v-model="grade" required @change="classId=0"><option value="" disabled>Choose a grade</option><option v-for="g in grades" :key="g" :value="g">Grade {{g}}</option></select></label></div><div><label>Class *<select v-model="classId" required><option :value="0" disabled>Choose a class</option><option v-for="cl in classChoices" :key="cl.id" :value="cl.id">{{cl.name?'Class '+cl.name:'No section'}}</option></select></label></div><div><label>Enrollment date *<EnglishDateInput v-model="startsOn" type="date" required :min="enrollmentYear?.start_date" :max="enrollmentYear?.end_date" /></label></div><div v-if="selectedClass" class="class-preview full-width" aria-live="polite"><div><span>Classroom</span><strong>{{roomError||(classroom?'Room '+classroom:roomData?'Not assigned':'Loading…')}}</strong><button v-if="roomError" type="button" class="secondary" @click="loadRooms">Retry room information</button></div><div><span>Homeroom teacher</span><strong>{{homeroom}}</strong><small>Sunday’s 10 AM teacher · term active on enrollment date</small></div></div><p class="muted full-width">The account and class enrollment save together. Subjects follow this class’s saved timetable from the enrollment date.</p><p v-if="!activeClasses.length" class="muted full-width">Create an active class in Year & class setup before enrolling a student.</p></template>
           <div v-if="!schoolMode" class="full-width"><label for="initial-semester">Semester</label>
             <div class="semester-control"><select id="initial-semester" v-model="form.semester_id" :disabled="semesterLoading || !!semesterError"><option :value="null">Assign later</option><option v-for="term in semesters" :key="term.id" :value="term.id">{{term.name}} {{term.academic_year}}</option></select><button type="button" class="secondary" :disabled="semesterLoading" @click="loadSemesters"><StudentIcon name="refresh" />{{semesterLoading ? 'Refreshing…' : 'Refresh list'}}</button></div>
             <small>The student receives this semester’s courses and timetable automatically.</small>
@@ -163,9 +163,9 @@ async function submit(event:SubmitEvent) {
           <div v-if="schoolMode" class="school-student-id">
             <label for="student-number">Student number *</label>
             <div class="student-id-control"><span class="id-prefix" aria-label="Automatic ID prefix">{{idPrefix||'— — —'}}</span><input id="student-number" v-model="studentNumber" type="text" inputmode="numeric" required pattern="0*[1-9][0-9]*" maxlength="3" placeholder="061" autocomplete="off" aria-describedby="student-id-help" @blur="studentNumber=/^\d{1,3}$/.test(studentNumber)?studentNumber.padStart(3,'0'):studentNumber"></div>
-            <small id="student-id-help">First five digits: enrollment year + grade + section (A=1, B=2, … I=9). Enter student number 001–999.</small>
+            <small id="student-id-help">ID prefix: enrollment year + grade + section (no section=0, A=1, B=2, … Z=26). Enter student number 001–999.</small>
             <p class="id-preview" aria-live="polite">Student ID: <strong>{{studentLoginId||'Complete the class details and student number'}}</strong></p>
-            <small v-if="selectedClass&&!idPrefix" class="error">This ID format supports grades 1–12 and sections A–I. Review the selected class or enrollment date.</small>
+            <small v-if="selectedClass&&!idPrefix" class="error">This ID format supports grades 1–12 and blank sections or sections A–Z. Review the selected class or enrollment date.</small>
             <small>This becomes the login ID and stays unchanged after class transfers. Existing IDs are not renamed.</small>
           </div>
           <div v-else><label for="student-id">Student ID *</label><input id="student-id" v-model="form.login_id" required maxlength="50" pattern="[A-Za-z0-9_-]+" autocomplete="off" aria-describedby="student-id-help"><small id="student-id-help">Letters, numbers, underscores or hyphens.</small></div>

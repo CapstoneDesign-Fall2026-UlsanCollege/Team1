@@ -6,8 +6,8 @@ import {schoolDate,schoolId} from './school-planning.js';
 import {isMenuDate} from './canteen-menu.js';
 
 export function structuredStudentLogin(date:string,grade:string,section:string,number:string){
- if(!isMenuDate(date)||!/^\d{1,2}$/.test(grade)||Number(grade)<1||Number(grade)>12||!/^[A-I]$/i.test(section.trim())||!/^\d{1,3}$/.test(number)||Number(number)<1)throw new ScheduleError(400,'Choose a valid admission date, grade 1–12, section A–I and student number 001–999.');
- return date.slice(2,4)+grade.padStart(2,'0')+String(section.trim().toUpperCase().charCodeAt(0)-64)+number.padStart(3,'0');
+ if(!isMenuDate(date)||!/^\d{1,2}$/.test(grade)||Number(grade)<1||Number(grade)>12||(section.trim()!==''&&!/^[A-Z]$/i.test(section.trim()))||!/^\d{1,3}$/.test(number)||Number(number)<1)throw new ScheduleError(400,'Choose a valid admission date, grade 1–12, a blank section or section A–Z and student number 001–999.');
+ return date.slice(2,4)+grade.padStart(2,'0')+String(section.trim()?section.trim().toUpperCase().charCodeAt(0)-64:0)+number.padStart(3,'0');
 }
 export function studentIdentitiesRouter(pool:Pool,invalidate:(id:number)=>void,today=schoolDate){
  const router=Router(),path='/admin/school/students/:id/login-id';
